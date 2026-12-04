@@ -36,9 +36,11 @@ outcomes.\[3,4,5,6\]
 This vignette is a supplemental documentation for the *survAH* package
 and illustrates how to use the functions in the package to compare two
 groups with respect to the AHSW (or CFIR). The package was made and
-tested on R version 4.5.2.
+tested on R version 4.6.1.
 
-## 2 Installation
+## 2 Preparation
+
+### 2.1 Installation
 
 Open the R or RStudio applications. Then, copy and paste either of the
 following scripts to the command line.
@@ -46,17 +48,19 @@ following scripts to the command line.
 To install the package from the CRAN:
 
 ``` r
+
 install.packages("survAH")
 ```
 
 To install the development version:
 
 ``` r
+
 install.packages("devtools") #-- if the devtools package has not been installed
 devtools::install_github("uno1lab/survAH")
 ```
 
-## 2 Sample Reconstructed Data
+### 2.2 Sample Reconstructed Data
 
 We use sample reconstructed data of the CheckMate214 study reported by
 Motzer et al. \[7\]. The data consists of 847 patients with previously
@@ -69,6 +73,7 @@ The sample reconstructed data of the CheckMate214 study is available on
 following scripts to the command line.
 
 ``` r
+
 library(survAH)
 
 nrow(cm214_pfs)
@@ -114,14 +119,14 @@ magnitude.
 For a given $`\tau,`$ a general form of the average hazard (AH) is
 denoted by
 ``` math
- \eta(t) = \frac{\int_0^\tau h(u)w(u)du}{\int_0^\tau w(u)du},
+ \eta(\tau) = \frac{\int_0^\tau h(u)w(u)du}{\int_0^\tau w(u)du},
 ```
 where $`h(t)`$ and $`w(t)`$ are the hazard function for the event time
 $`T,`$ and a non-negative weight function, respectively. Let $`S(t)`$ be
 the survival function for $`T.`$ We use $`S(t)`$ as the weight, which
 gives the AHSW
 ``` math
- \eta(t) = \frac{\int_0^\tau h(u)S(u)du}{\int_0^\tau S(u)du}.
+ \eta(\tau) = \frac{\int_0^\tau h(u)S(u)du}{\int_0^\tau S(u)du}.
 ```
 The detailed motivation for using $`S(t)`$ as $`w(t)`$ was discussed in
 Uno and Horiguchi (2023) \[3\]. The AHSW has a clear interpretation as
@@ -139,7 +144,7 @@ restricted mean survival time at $`\tau < \infty`$:
 ```
 
 Let $`\widehat{S}(t)`$ denote the Kaplan-Meier estimator for $`S(t).`$ A
-natural estimator for $`\eta(\tau)`$ is then given by  
+natural estimator for $`\eta(\tau)`$ is then given by\
 ``` math
  \widehat{\eta}(\tau) = \frac{1-\widehat{S}(\tau)}{\int_0^\tau {\widehat S} (t)dt}.
 ```
@@ -177,12 +182,14 @@ The procedures below show how to use the function, **ah2**, to implement
 these analyses.
 
 ``` r
+
 time   = cm214_pfs$time
 status = cm214_pfs$status
 arm    = cm214_pfs$arm
 ```
 
 ``` r
+
 ah2(time=time, status=status, arm=arm, tau=21)
 ```
 
@@ -199,6 +206,7 @@ When $`\tau`$ is not specified in **ah2**, (i.e., when the code looks
 like below)
 
 ``` r
+
 ah2(time, status, arm)
 ```
 
@@ -213,6 +221,7 @@ between-group contrast measures listed above. Note that we chose 21
 months for $`\tau`$ in this example.
 
 ``` r
+
 obj = ah2(time, status, arm, tau=21)
 print(obj, digits=3)
 #> 
@@ -258,12 +267,11 @@ average hazard (AH), which is defined based on standardized survival
 curves across strata:
 
 ``` math
-
 \bar{S}_j(t) = \sum_{k=1}^{K} w_k S_{jk}(t),
 ```
 
 where $`S_{jk}(t)`$ denotes survival function for group $`j`$ in stratum
-$`k`$, and $`w_k`$ is aset of weights that satisfies
+$`k`$, and $`w_k`$ is a set of weights that satisfies
 $`\sum_{k=1}^{K} w_k = 1`$ for $`K`$ strata. In this version of the
 package, $`w_k`$ is set to be the proportion of subjects in stratum
 $`k,`$ i.e., $`w_k = (n_{0k}+n_{1k}) / (n_0 + n_1)`$, where $`n_{jk}`$
@@ -273,15 +281,13 @@ $`n_j`$ is the total number of subjects in the group $`j.`$
 Using this, the adjusted AH for group $`j`$ is defined as
 
 ``` math
-
-\bar{\eta}_j(\tau) = \frac{1 - \bar{S}_j(\tau)}{\int_{0}^{\tau}\bar{S}_j(t)du}
+\bar{\eta}_j(\tau) = \frac{1 - \bar{S}_j(\tau)}{\int_{0}^{\tau}\bar{S}_j(u)du}
 = \frac{1 - \left\{\sum_{k=1}^{K} w_k S_{jk}(\tau)\right\}}{\int_0^\tau \left\{\sum_{k=1}^{K} w_k S_{jk}(u)\right\}du}.
 ```
 We estimate $`\bar{\eta}_j(\tau)`$ by replacing survival functions with
 Kaplan–Meier estimators $`\widehat{S}_{jk}(t).`$
 
 ``` math
-
 \widehat{\bar{\eta}}_j(\tau) 
 = \frac{1 - \left\{\sum_{k=1}^{K} w_k \widehat{S}_{jk}(\tau)\right\}}{\int_0^\tau \left\{\sum_{k=1}^{K} w_k \widehat{S}_{jk}(u)\right\}du}.
 ```
@@ -289,19 +295,16 @@ Kaplan–Meier estimators $`\widehat{S}_{jk}(t).`$
 To compare two groups, we use the following contrast measures:
 **Difference in AH (DAH)** is defined as
 ``` math
-
 \text{DAH}(\tau) = \bar{\eta}_1(\tau) - \bar{\eta}_0(\tau),
 ```
 
 and **Ratio of AH (RAH)** is defined as
 ``` math
-
 \text{RAH}(\tau) = \frac{\bar{\eta}_1(\tau)}{\bar{\eta}_0(\tau)}.
 ```
 
 Their estimators are
 ``` math
-
 \widehat{\text{DAH}}(\tau) = \widehat{\bar{\eta}}_1(\tau) - \widehat{\bar{\eta}}_0(\tau), \quad 
 \widehat{\text{RAH}}(\tau) = \frac{\widehat{\bar{\eta}}_1(\tau)}{\widehat{\bar{\eta}}_0(\tau)}.
 ```
@@ -313,6 +316,7 @@ stratification factor based on mutations of the FLT3 gene (levels A, B,
 C), which is known to affect prognosis \[8\].
 
 ``` r
+
 nrow(myeloid)
 #> [1] 646
 head(myeloid)
@@ -337,7 +341,7 @@ which represents the time to death or last follow-up; **death**, a
 censoring indicator where 1 denotes death and 0 indicates censoring;
 **trt**, the treatment variable with two levels, arm A and arm B; and
 **flt3**, which represents the mutation burden of the FLT3 gene,
-categorized as levels A, B, and C, and be used as a stratification
+categorized as levels A, B, and C, and is used as a stratification
 factor in our following analysis.
 
 Below are Kaplan-Meier plots of survival stratified by FLT3 mutation
@@ -356,6 +360,7 @@ the `survAH` package to conduct a stratified AH analysis with FLT3
 mutation levels as the stratification factor.
 
 ``` r
+
 myel_time   = myeloid$time_yr
 myel_status = myeloid$death
 myel_arm <- ifelse(myeloid$trt == "B", 1, 0) # Convert treatment variable to binary: 1 = treatment (arm B), 0 = control (arm A)
@@ -363,6 +368,7 @@ myel_strata = myeloid$flt3
 ```
 
 ``` r
+
 ah2(time = myel_time,
     status = myel_status,
     arm = myel_arm,
@@ -379,6 +385,7 @@ stratification factor. The function will then report results from both
 *unstratified* and *stratified* analyses.
 
 ``` r
+
 
 myel_obj <- ah2(time = myel_time,
                 status = myel_status,
@@ -444,41 +451,43 @@ to 0.243) for the treatment group. The RAH was 0.723 (95% CI: 0.562 to
 ## 6 Regression analysis for AH and its implementation
 
 Sections 4 and 5 focused on two-sample comparisons of AH, with or
-without stratification. In many clinical research, however, regression
-models are frequently used to adjust for confounding factors,
-investigate prognostic variables, and develop risk prediction models for
-patient outcomes. Motivated by these needs, Uno et. al. (2024) proposed
-a regression analysis framework for AH at a pre-specified truncation
-time $`\tau`$.
+without stratification. In clinical research, however, regression models
+are frequently used to adjust for confounding factors, investigate
+prognostic variables, and develop risk prediction models for patient
+outcomes. Motivated by these needs, Uno et al. (2024) \[6\] proposed a
+regression analysis framework for AH at a pre-specified truncation time
+$`\tau`$.
 
-The AH regression framework extends the two-sample AH comparison
-presented in earlier sections by allowing investigators to adjust for
-multiple covariates that may be associated with the outcome. With this
-approach, one can summarize the between-group treatment difference in
-both absolute (difference in AH) and relative (ratio of AH) terms, while
-simultaneously adjusting for important baseline characteristics. This
-improves the likelihood that the magnitude of the treatment effect is
-correctly interpreted in clinical settings.
+The AH regression framework is a general regression modeling approach
+for assessing the association between model covariates and the outcome.
+In the two-group setting considered previously, it can be used to
+perform between-group comparisons while adjusting for multiple
+covariates that may be associated with the outcome. This framework
+allows the treatment effect to be summarized in both absolute
+(difference in AH) and relative (ratio of AH) terms, along with the
+group-specific AH values, while simultaneously adjusting for important
+baseline characteristics, thereby improving the likelihood that the
+magnitude of the treatment effect is correctly interpreted in clinical
+settings.
 
-The **ahreg** function implements three versions of AH regression,
-depending on assumptions about the censoring mechanism:
+The **ahreg** function can handle three kinds of censoring mechanisms:
 
-1.  **Independent censoring**  
-2.  **Group-specific censoring**  
+1.  **Independent censoring**\
+2.  **Group-specific censoring**\
 3.  **Covariate-dependent censoring**
 
 Let $`\eta(\tau \mid \mathbf{X})`$ denote the AH at time $`\tau`$ for an
 individual with covariate vector $`\mathbf{X} = (X_1,\ldots,X_p)^\top`$.
 The **ahreg** function fits a regression model of the form
 ``` math
-
 g\{\eta(\tau \mid \mathbf{X})\}
 = \beta_0 + \beta_1 X_1 + \cdots + \beta_p X_p,
 ```
-where $`g(\cdot)`$ is a link function. The current implementation
-supports the following link functions:
+where $`g(\cdot)`$ is a link function.
 
-- **log link**: $`g(x) = \log(x)`$ (default),  
+The current implementation supports the following link functions:
+
+- **log link**: $`g(x) = \log(x)`$ (default),\
 - **identity link**: $`g(x) = x`$.
 
 Under the log link, $`\exp(\beta_j)`$ represents the **ratio of AH
@@ -491,16 +500,17 @@ in Uno et al. (2024) \[6\].
 
 ### 6.1 Example data
 
-We illustrate the use of **ahreg** with a cleaned subset of the *pbc*
-dataset from the *survival* package. The original dataset includes 418
-patients, comprising both randomized and non-randomized cases. For this
-vignette, we use the 312 patients who participated in the randomized
-clinical trial (158 assigned to D-penicillamine and 154 to placebo). The
-*survAH* package provides the helper function **ahreg.sample.data()**,
-which extracts and prepares this subset for illustrating examples of AH
-regression analysis.
+We illustrate the use of **ahreg** with a subset of the *pbc* dataset
+from the *survival* package. The original dataset includes 418 patients,
+comprising both randomized and non-randomized cases. For this vignette,
+we use the 312 patients who participated in the randomized clinical
+trial (158 assigned to D-penicillamine and 154 to placebo). The *survAH*
+package provides the helper function **ahreg.sample.data()**, which
+extracts and prepares the analysis dataset for illustrating examples of
+AH regression analysis.
 
 ``` r
+
 D = ahreg.sample.data()
 nrow(D)
 #> [1] 312
@@ -525,39 +535,47 @@ despite diuretic therapy), **bili** (serum bilirubin in mg/dl),
 **albumin** (serum albumin in g/dl), and **protime** (standardized blood
 clotting time).
 
-Below is the KM estimate of time to death for each group.
+Below is the KM estimate of time to death by treatment group.
 
 ![](vignette-survAH_files/figure-html/unnamed-chunk-17-1.png)
 
-In the following subsections, we illustrate how to model AH at
-$`\tau = 7`$ using several of these covariates.
+In the following subsections (6.2, 6.3, and 6.4), we illustrate how to
+implement AH regression for each of the three censoring mechanisms,
+using the log link, $`g(x) = \log(x)`$ as the link function. Section 6.5
+illustrates the case of using the identity link $`g(x) = x`$.
 
 ### 6.2 AH regression under independent censoring
 
-The first application of **ahreg** assumes independent censoring:
+The first example is the application of **ahreg** under independent
+censoring assumption. Because the default values of **cens_strata** and
+**cens_covs** are **NULL**, the AH regression can be implemented in the
+following simple specification:
 
 ``` r
+
 a1 <- ahreg(Surv(time, status) ~ arm + edema + bili, 
             tau  = 7, 
             data = D)
 ```
 
-The key arguments are: - **formula**: a survival formula with the
-response `Surv(time, status)` on the left of a `~` operator and
-covariates on the right.  
+The key arguments are:
+
+- **formula**: a survival formula with the response `Surv(time, status)`
+  on the left of a `~` operator and covariates on the right.\
 - **tau**: the truncation time $`\tau`$ at which AH is defined and
-estimated.  
+  estimated.\
 - **data**: a data frame containing variables referenced in the
-formula.  
+  formula.\
 - **link**: the link function to be used, either `"log"` or `"identity"`
-(default = `"log"`).  
+  (default = `"log"`).\
 - **conf.int**: the confidence level for constructing confidence
-intervals (default = `0.95`).
+  intervals (default = `0.95`).
 
 The output provides coefficient estimates, standard errors, confidence
 intervals, $`z`$-values, and two-sided p-values for each predictor.
 
 ``` r
+
 print(a1, digits=3)
 #> Call: ahreg() 
 #> 
@@ -576,8 +594,7 @@ $`\hat{\beta}_{\text{arm}} = 0.297`$. Under the log link, exponentiating
 this value yields the ratio of AH:
 
 ``` math
-
-\exp(\hat{\beta}_{\text{arm}}) \approx 1.34.
+\exp({\hat{\beta}}_{\text{arm}}) \approx 1.34.
 ```
 This result can be summarized as:
 
@@ -589,36 +606,40 @@ follow-up, after adjusting for **edema** and **bili**.
 
 ### 6.3 AH regression with group-specific censoring
 
-When the underlying censoring distribution differs across treatment
-groups, the assumption of independent censoring is no longer
-appropriate. This situation may arise, for example, when follow-up
+Next, we consider the AH regression under a **group-specific censoring**
+scenario. Suppose the underlying censoring distribution differs across
+treatment groups. This situation may arise, for example, when follow-up
 schedules or discontinuation patterns vary by treatment arm.
 
-To address such **group-specific censoring**, the **cens_strata**
-argument can be used. This option instructs **ahreg** to estimate the
-censoring distribution separately within each specified group, enabling
-valid AH estimation and regression even when censoring behavior differs
-across treatment groups.
+We use the **cens_strata** argument to specify the variable that is
+associated with censoring time. This option instructs **ahreg** to
+estimate the censoring distribution separately within each specified
+group, enabling valid AH estimation and regression even when censoring
+behavior differs across treatment groups. In the present case, the code
+is as follows:
 
 ``` r
+
 a2 = ahreg(Surv(time, status) ~ arm + edema + bili,
            tau         = 7,
            data        = D,
            cens_strata = "arm")
 ```
 
-One can assign a variable name to **cens_strata** to indicate groups
-with potentially different censoring distributions. Only one variable
-can be specified (default = `NULL`).
+While we used the treatment group (i.e., **arm**) in this example, any
+variable that defines groups with potentially different censoring
+distributions can be assigned to **cens_strata**. Note that
+**cens_strata** accepts only one variable. Thus, if several variables
+(e.g., **arm** and **sex**) are thought to influence censoring, one
+needs to create a new variable combining them and then specify this
+combined variable in **cens_strata**. When many variables are associated
+with censoring, or when a continuous variable is involved, a different
+approach is preferable (see Section 6.4).
 
 As before, exponentiated coefficients under the log link yield the ratio
 of AH, now adjusted for group-specific censoring mechanisms.
 
 ``` r
-a2 = ahreg(Surv(time, status) ~ arm + edema + bili,
-           tau         = 7,
-           data        = D,
-           cens_strata = "arm")
 
 print(a2, digits = 3)
 #> Call: ahreg() 
@@ -635,27 +656,27 @@ print(a2, digits = 3)
 
 ### 6.4 AH regression with covariate-dependent censoring
 
-When censoring is believed to depend on multiple baseline covariates,
-the **cens_covs** argument can be used. In this setting, a Cox model is
-fitted to estimate the censoring distribution as a function of the
-specified covariates.
+Lastly, we consider AH regression under a **covariate-dependent
+censoring** scenario. In this setting, a Cox model is fitted to the
+censoring time to estimate the censoring distribution as a function of
+the variables specified in **cens_covs**. This argument accepts a vector
+of variable names (default = `NULL`). The resulting regression estimates
+account for covariate-dependent censoring, providing a more flexible
+approach when the censoring mechanism is complex.
+
+Suppose both **arm** and **edema** are associated with the censoring
+time. In this case, the code is as follows:
 
 ``` r
+
 a3 <- ahreg(Surv(time, status) ~ arm + edema + bili,
             tau       = 7,
             data      = D,
             cens_covs = c("arm", "edema"))
 ```
 
-Here, one can specify a set of covariates for modeling the censoring
-distribution via a Cox model using **cens_covs**. This argument accepts
-a vector of variable names (default = `NULL`).
-
-The resulting regression estimates account for covariate-dependent
-censoring, providing a more flexible approach when the censoring
-mechanism is complex.
-
 ``` r
+
 print(a3, digits = 3)
 #> Call: ahreg() 
 #> 
@@ -679,6 +700,7 @@ are interpreted. To model absolute differences in AH rather than ratios,
 the identity link can be used by setting `link = "identity"`.
 
 ``` r
+
 a4 <- ahreg(Surv(time, status) ~ arm + edema + bili,
             tau       = 7,
             data      = D,
@@ -691,6 +713,7 @@ absolute difference in AH associated with a one-unit increase in
 covariate $`X_j`$.
 
 ``` r
+
 print(a4, digits = 3)
 #> Call: ahreg() 
 #> 
@@ -704,7 +727,7 @@ print(a4, digits = 3)
 #> bili       0.026 0.005    0.017    0.035  5.492 0.000
 ```
 
-In this example, a coefficient of $`0.004`$ for **arm** (95% CI: –0.027,
+In this example, a coefficient of 0.004 for **arm** (95% CI: –0.027,
 0.036; p-value=0.783) indicates that the AH in the treatment group is
 0.004 units (death events per person-year) higher than in the placebo
 group at $`\tau = 7`$, after adjusting for **edema** and **bili**.
@@ -714,12 +737,12 @@ difference in AH.
 
 ## 7 Conclusions
 
-As illustrated, the AH-based methods offer more robust and reliable
-quantitative information than the traditional Cox hazard ratio approach
-for analyzing time-to-event outcomes. We hope that the methods
-implemented in the *survAH* package will assist clinical researchers in
-quantifying treatment effects in a more transparent and interpretable
-way, ultimately supporting better informed decision making in clinical
+As illustrated in this vignette, AH-based methods provide more robust
+and reliable quantitative summaries of time-to-event outcomes than the
+traditional Cox hazard ratio approach. We anticipate that the procedures
+implemented in the *survAH* package will help clinical researchers
+quantify treatment effects in a more transparent and interpretable
+manner, thereby supporting more informed decision making in clinical
 practice.
 
 ## References

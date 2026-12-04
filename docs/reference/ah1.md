@@ -37,8 +37,22 @@ An object of class `ah1`, which contains the following components:
 
 - need_stop:
 
-  Logical indicator. If `TRUE`, specify another `tau`. The survival
-  probability at the specified `tau` needs to be \> 0.
+  Logical indicator. `TRUE` when nonparametric inference is not
+  supported at the specified `tau`, which happens when the Kaplan-Meier
+  estimate of the survival probability at `tau` is zero or when no
+  subject remains at risk at `tau` (the largest observed time is smaller
+  than `tau`). In that case, the returned estimates and standard errors
+  should not be reported; specify a smaller `tau`.
+
+- stop_reason:
+
+  Character string giving the reason when `need_stop = TRUE`
+  (`"no subject at risk at tau"` or
+  `"Kaplan-Meier estimate of S(tau) is zero"`); `NA` otherwise.
+
+- max_time:
+
+  The largest observed time in the data.
 
 - tau:
 
@@ -84,6 +98,12 @@ b = ah1(time=time, status=status, tau=tau, conf.int=0.95)
 print(b)
 #> $need_stop
 #> [1] FALSE
+#> 
+#> $stop_reason
+#> [1] NA
+#> 
+#> $max_time
+#> [1] 29.5
 #> 
 #> $tau
 #> [1] 21

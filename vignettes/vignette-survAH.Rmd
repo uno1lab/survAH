@@ -1,7 +1,7 @@
 ---
 title: "Vignette for survAH package"
 author: "Hajime Uno^[Dana-Farber Cancer Institute, huno@ds.dfci.harvard.edu], Miki Horiguchi^[Dana-Farber Cancer Institute, horiguchimiki@gmail.com], Zihan Qian^[Massachusetts General Hospital, zihanqian16@gmail.com]"
-date: "December 1, 2025"
+date: "November 21, 2026"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteEngine{knitr::rmarkdown}
@@ -24,9 +24,10 @@ First, this approach does not require calculating the absolute hazard in each gr
 
 The average hazard with survival weight (AHSW), which can be interpreted as the general censoring-free incidence rate (CFIR), is a summary measure of the event time distribution and does not depend on the underlying study-specific censoring time distribution. The approach using AHSW (or CFIR) provides two numbers from the treatment and control groups and allows us to summarize the treatment effect magnitude in both absolute and relative terms, which would enhance the clinical interpretation of the treatment effect on time-to-event outcomes.[3,4,5,6] 
 
-This vignette is a supplemental documentation for the *survAH* package and illustrates how to use the functions in the package to compare two groups with respect to the AHSW (or CFIR). The package was made and tested on R version 4.5.2.
+This vignette is a supplemental documentation for the *survAH* package and illustrates how to use the functions in the package to compare two groups with respect to the AHSW (or CFIR). The package was made and tested on R version 4.6.1.
 
-## 2 Installation
+## 2 Preparation
+### 2.1 Installation
 
 Open the R or RStudio applications. Then, copy and paste either of the following scripts to the command line.
 
@@ -44,7 +45,7 @@ install.packages("devtools") #-- if the devtools package has not been installed
 devtools::install_github("uno1lab/survAH")
 ```
 
-## 2 Sample Reconstructed Data
+### 2.2 Sample Reconstructed Data
 
 We use sample reconstructed data of the CheckMate214 study reported by Motzer et al. [7]. The data consists of 847 patients with previously untreated clear-cell advanced renal-cell carcinoma; 425 for the nivolumab plus ipilimumab group (treatment) and 422 for the sunitinib group (control).
 
@@ -65,7 +66,7 @@ Below are the Kaplan-Meier estimates for the PFS for each treatment group.
 ```{r, echo=FALSE, eval=TRUE, fig.height=6, fig.width=6}
 library(survival)
 plot(survfit(Surv(time, status)~arm, data=cm214_pfs), col=c("blue","red"), lwd=2, mark.time=F, xlab="Time (month)", ylab="Probability")
-legend("bottomleft", c("Placebo (arm=0)","Treatment (arm=1)"), col=c("blue","red"), lwd=2)
+legend("bottomleft", c("Control (arm=0)","Treatment (arm=1)"), col=c("blue","red"), lwd=2)
 ```
 
 The two survival curves showed similar trajectories up to six months, but after that, a difference appeared between the two groups. This is the so-called delayed difference pattern often seen in immunotherapy trials. The HR based on the traditional Cox's method was 0.82 (0.95CI: 0.68 to 0.99, p-value=0.037).
@@ -73,11 +74,11 @@ Since the validity of the proportional hazards assumption was not clear in this 
 
 ## 3 Average Hazard with Survival Weight (AHSW)
 For a given $\tau,$ a general form of the average hazard (AH) is denoted by 
-$$ \eta(t) = \frac{\int_0^\tau h(u)w(u)du}{\int_0^\tau w(u)du},$$
+$$ \eta(\tau) = \frac{\int_0^\tau h(u)w(u)du}{\int_0^\tau w(u)du},$$
 where $h(t)$ and $w(t)$ are the hazard function for the event time $T,$ and a non-negative weight function, respectively. 
 Let $S(t)$ be the survival function for $T.$
 We use $S(t)$ as the weight, which gives the AHSW
-$$ \eta(t) = \frac{\int_0^\tau h(u)S(u)du}{\int_0^\tau S(u)du}.$$
+$$ \eta(\tau) = \frac{\int_0^\tau h(u)S(u)du}{\int_0^\tau S(u)du}.$$
 The detailed motivation for using $S(t)$ as $w(t)$ was discussed in Uno and Horiguchi (2023) [3].
 The AHSW has a clear interpretation as the average person-time incidence rate on a given time window $[0,\tau].$
 It can also be called as the general censoring-free incidence rate (CFIR) in contrast to the conventional person-time incidence rate that potentially depends on an underlying study-specific censoring time distribution.
@@ -150,12 +151,12 @@ $$
 \bar{S}_j(t) = \sum_{k=1}^{K} w_k S_{jk}(t),
 $$
 
-where $S_{jk}(t)$ denotes survival function for group $j$ in stratum $k$, and $w_k$ is aset of weights that satisfies $\sum_{k=1}^{K} w_k = 1$ for $K$ strata. In this version of the package, $w_k$ is set to be the proportion of subjects in stratum $k,$ i.e., $w_k = (n_{0k}+n_{1k}) / (n_0 + n_1)$, where $n_{jk}$ is the number of subjects in stratum $k$ in the group $j$ and $n_j$ is the total number of subjects in the group $j.$
+where $S_{jk}(t)$ denotes survival function for group $j$ in stratum $k$, and $w_k$ is a set of weights that satisfies $\sum_{k=1}^{K} w_k = 1$ for $K$ strata. In this version of the package, $w_k$ is set to be the proportion of subjects in stratum $k,$ i.e., $w_k = (n_{0k}+n_{1k}) / (n_0 + n_1)$, where $n_{jk}$ is the number of subjects in stratum $k$ in the group $j$ and $n_j$ is the total number of subjects in the group $j.$
 
 Using this, the adjusted AH for group $j$ is defined as
 
 $$
-\bar{\eta}_j(\tau) = \frac{1 - \bar{S}_j(\tau)}{\int_{0}^{\tau}\bar{S}_j(t)du}
+\bar{\eta}_j(\tau) = \frac{1 - \bar{S}_j(\tau)}{\int_{0}^{\tau}\bar{S}_j(u)du}
 = \frac{1 - \left\{\sum_{k=1}^{K} w_k S_{jk}(\tau)\right\}}{\int_0^\tau \left\{\sum_{k=1}^{K} w_k S_{jk}(u)\right\}du}.
 $$
 We estimate $\bar{\eta}_j(\tau)$ by replacing survival functions with Kaplan–Meier estimators $\widehat{S}_{jk}(t).$
@@ -196,26 +197,26 @@ myeloid$arm_num <- ifelse(myeloid$trt == "B", 1, 0)
 myeloid$time_yr <- myeloid$futime / 365.25
 ```
 
-This data frame contains 646 observations and 9 variables. For the current analysis, we focus on the following key variables: **futime**, which represents the time to death or last follow-up; **death**, a censoring indicator where 1 denotes death and 0 indicates censoring; **trt**, the treatment variable with two levels, arm A and arm B; and **flt3**, which represents the mutation burden of the FLT3 gene, categorized as levels A, B, and C, and be used as a stratification factor in our following analysis.
+This data frame contains 646 observations and 9 variables. For the current analysis, we focus on the following key variables: **futime**, which represents the time to death or last follow-up; **death**, a censoring indicator where 1 denotes death and 0 indicates censoring; **trt**, the treatment variable with two levels, arm A and arm B; and **flt3**, which represents the mutation burden of the FLT3 gene, categorized as levels A, B, and C, and is used as a stratification factor in our following analysis.
 
 Below are Kaplan-Meier plots of survival stratified by FLT3 mutation levels (A, B, C). These curves suggest potential heterogeneity in treatment effects across strata.
 
 ```{r, echo=FALSE, eval=TRUE, fig.height=6, fig.width=6}
 # FLT3 = A
 plot(survfit(Surv(time_yr, death) ~ trt, data = myeloid[myeloid$flt3 == "A", ]), col=c("blue","red"), lwd=2, mark.time=F, xlab="Time (year)", ylab="Probability", main = "Survival by Treatment Group (FLT3 = A)")
-legend("bottomleft", c("Placebo (arm=0)","Treatment (arm=1)"), col=c("blue","red"), lwd=2)
+legend("bottomleft", c("Control (arm=0)","Treatment (arm=1)"), col=c("blue","red"), lwd=2)
 ```
 
 ```{r, echo=FALSE, eval=TRUE, fig.height=6, fig.width=6}
 # FLT3 = B
 plot(survfit(Surv(time_yr, death) ~ trt, data = myeloid[myeloid$flt3 == "B", ]), col=c("blue","red"), lwd=2, mark.time=F, xlab="Time (year)", ylab="Probability", main = "Survival by Treatment Group (FLT3 = B)")
-legend("bottomleft", c("Placebo (arm=0)","Treatment (arm=1)"), col=c("blue","red"), lwd=2)
+legend("bottomleft", c("Control (arm=0)","Treatment (arm=1)"), col=c("blue","red"), lwd=2)
 ```
 
 ```{r, echo=FALSE, eval=TRUE, fig.height=6, fig.width=6}
 # FLT3 = C
 plot(survfit(Surv(time_yr, death) ~ trt, data = myeloid[myeloid$flt3 == "C", ]), col=c("blue","red"), lwd=2, mark.time=F, xlab="Time (year)", ylab="Probability", main = "Survival by Treatment Group (FLT3 = C)")
-legend("bottomleft", c("Placebo (arm=0)","Treatment (arm=1)"), col=c("blue","red"), lwd=2)
+legend("bottomleft", c("Control (arm=0)","Treatment (arm=1)"), col=c("blue","red"), lwd=2)
 ```
 
 We now apply the `ah2()` function from the `survAH` package to conduct a stratified AH analysis with FLT3 mutation levels as the stratification factor.

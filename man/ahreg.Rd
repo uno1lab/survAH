@@ -74,7 +74,7 @@ print(a4)
 
 }
 \references{
-#' Uno H, Tian L, Horiguchi M, Hattori S, Kehl KL. Regression models for average hazard. Biometrics. 2024; 80(2):ujae037. <doi: 10.1093/biomtc/ujae037>
+Uno H, Tian L, Horiguchi M, Hattori S, Kehl KL. Regression models for average hazard. Biometrics. 2024; 80(2):ujae037. <doi:10.1093/biomtc/ujae037>
 }
 \author{
 Hajime Uno, Miki Horiguchi

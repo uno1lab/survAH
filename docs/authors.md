@@ -12,12 +12,12 @@
 
 ## Citation
 
-Uno H, Horiguchi M, Qian Z (2025). *survAH: Survival Data Analysis using
-Average Hazard*. R package version 1.2.0.
+Uno H, Horiguchi M, Qian Z (2026). *survAH: Survival Data Analysis using
+Average Hazard*. R package version 1.2.1.
 
     @Manual{,
       title = {survAH: Survival Data Analysis using Average Hazard},
       author = {Hajime Uno and Miki Horiguchi and Zihan Qian},
-      year = {2025},
-      note = {R package version 1.2.0},
+      year = {2026},
+      note = {R package version 1.2.1},
     }

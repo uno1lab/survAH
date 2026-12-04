@@ -16,5 +16,6 @@
   : print.ah2
 - [`print(`*`<ahreg>`*`)`](https://www.uno1lab.com/survAH/reference/print.ahreg.md)
   : print.ahreg
-- [`survAH-package`](https://www.uno1lab.com/survAH/reference/survAH-package.md)
+- [`survAH`](https://www.uno1lab.com/survAH/reference/survAH-package.md)
+  [`survAH-package`](https://www.uno1lab.com/survAH/reference/survAH-package.md)
   : Survival Data Analysis using Average Hazard

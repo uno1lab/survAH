@@ -9,12 +9,14 @@ rate (CFIR).
 To install the package from the CRAN:
 
 ``` r
+
 install.packages("survAH")
 ```
 
 To install the most updated version:
 
 ``` r
+
 devtools::install_github("uno1lab/survAH")
 ```
 

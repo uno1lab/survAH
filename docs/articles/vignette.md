@@ -41,12 +41,14 @@ tested on R version 4.2.0.
 To install the package from the CRAN:
 
 ``` r
+
 install.packages("survAH")
 ```
 
 To install the development version:
 
 ``` r
+
 install.packages("devtools") #-- if the devtools package has not been installed
 devtools::install_github("uno1lab/survAH")
 ```
@@ -63,6 +65,7 @@ The sample reconstructed data of the CheckMate214 study is available on
 *survAH* package as *cm214_pfs*.
 
 ``` r
+
 library(survAH)
 
 nrow(cm214_pfs)
@@ -123,7 +126,7 @@ restricted mean survival time at \\\tau \< \infty\\: \\ \eta(\tau) =
 \frac{1-S(\tau)}{\int_0^\tau S(t)dt}.\\
 
 Let \\\hat{S}(t)\\ denote the Kaplan-Meier estimator for \\S(t).\\ A
-natural estimator for \\\eta(\tau)\\ is then given by  
+natural estimator for \\\eta(\tau)\\ is then given by\
 \\ \hat{\eta}(\tau) = \frac{1-\hat{S}(\tau)}{\int_0^\tau
 \hat{S}(t)dt}.\\ The large sample properties and a standard error
 formula of \\\hat{\eta}(\tau)\\ are given in Uno and Horiguchi \[3\].
@@ -152,12 +155,14 @@ Below shows how to use the function, **ah2**, to implement these
 analyses.
 
 ``` r
+
 time   = cm214_pfs$time
 status = cm214_pfs$status
 arm    = cm214_pfs$arm
 ```
 
 ``` r
+
 ah2(time, status, arm, tau=21)
 ```
 
@@ -176,6 +181,7 @@ When \\\tau\\ is not specified in **ah2**, (i.e., when the code looks
 like)
 
 ``` r
+
 ah2(time, status, arm)
 ```
 
@@ -190,6 +196,7 @@ between-group contrast measures listed above. Note that we chose 21
 months for \\\tau\\ in this example.
 
 ``` r
+
 obj = ah2(time, status, arm, tau=21)
 print(obj, digits=3)
 #> 

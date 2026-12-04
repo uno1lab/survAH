@@ -3,7 +3,7 @@
 #' @title Regression Analysis with Average Hazard
 #' @description The \code{ahreg} function performs a regression analysis for the average hazard (AH).
 #' @author Hajime Uno, Miki Horiguchi
-#' @references #' Uno H, Tian L, Horiguchi M, Hattori S, Kehl KL. Regression models for average hazard. Biometrics. 2024; 80(2):ujae037. <doi: 10.1093/biomtc/ujae037>
+#' @references Uno H, Tian L, Horiguchi M, Hattori S, Kehl KL. Regression models for average hazard. Biometrics. 2024; 80(2):ujae037. <doi:10.1093/biomtc/ujae037>
 #' @usage ahreg(formula, tau, data, link="log", conf.int=0.95, 
 #'              cens_strata=NULL, cens_covs=NULL, maxiter=20, tol=1e-15)
 #' @param formula A formula object, with the response on the left of a ~ operator, and the terms on the right. The response must be a survival object of the form \code{Surv(time, status)} as returned by the \code{Surv} function.

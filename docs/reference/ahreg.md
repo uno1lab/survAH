@@ -7,7 +7,7 @@ hazard (AH).
 
 ``` r
 ahreg(formula, tau, data, link="log", conf.int=0.95, 
-             cens_strata=NULL, cens_covs=NULL)
+             cens_strata=NULL, cens_covs=NULL, maxiter=20, tol=1e-15)
 ```
 
 ## Arguments
@@ -15,9 +15,8 @@ ahreg(formula, tau, data, link="log", conf.int=0.95,
 - formula:
 
   A formula object, with the response on the left of a ~ operator, and
-  the terms on the right. The response must be a survival object as
-  returned by the Surv function. For a multi-state model the formula may
-  be a list of formulas.
+  the terms on the right. The response must be a survival object of the
+  form `Surv(time, status)` as returned by the `Surv` function.
 
 - tau:
 
@@ -48,6 +47,16 @@ ahreg(formula, tau, data, link="log", conf.int=0.95,
   Only one of `cens_strata` or `cens_covs` can be specified. The default
   is `NULL`.
 
+- maxiter:
+
+  The maximum number of Newton-Raphson iterations. The default is `20`.
+
+- tol:
+
+  The convergence criterion for the Newton-Raphson iterations; the
+  iterations stop when the squared norm of the update is at most `tol`.
+  The default is `1e-15`.
+
 ## Value
 
 an object of class ahreg.
@@ -56,17 +65,57 @@ an object of class ahreg.
 
   A table containing the coefficient estimates, standard errors,
   confidence intervals, z-values, and two-sided p-values for each
-  predicotor.
+  predictor.
+
+The object also carries attributes, including `beta` (the coefficient
+estimates), `beta.var` (their variance-covariance matrix), `ipcw` (the
+inverse probability of censoring weights), `ipcw_max` (the largest
+weight), `n_risk_tau` (the number of subjects at risk at `tau`), and
+`convergence_information` (a list with `convergence`, 0 if converged and
+9 otherwise, `iterations`, and the iteration history).
 
 ## Details
 
-The function implements the average hazard regression.
+The function implements the average hazard regression of Uno et al.
+(2024).
+
+The data must have one record per subject with entry at time zero, right
+censoring, and baseline covariates; delayed entry and multiple records
+per subject are not supported.
+
+Endpoint convention: an event recorded exactly at `tau` is counted as an
+event in \[0, tau\], following the usual convention that events precede
+censorings at tied times; it contributes person-time `tau` with weight
+1/G(tau), where G is the estimated censoring survival function, the same
+weight as an observation censored at `tau`, which is taken to have
+survived beyond `tau` and contributes person-time `tau` only. This is
+the convention used by
+[`ah1`](https://www.uno1lab.com/survAH/reference/ah1.md) and
+[`ah2`](https://www.uno1lab.com/survAH/reference/ah2.md). The sample
+estimating equation in Uno et al. (2024) is written with I(X \< tau)
+under the continuous-time assumption, where ties at `tau` have
+probability zero; the population quantity, pr(T \<= tau \| Z), is the
+same under either convention.
+
+Censoring model: with `cens_covs`, the censoring time distribution is
+modeled by a Cox model fitted with `coxph()` using Efron tie handling
+(`ties = "efron"`). The Stata implementation `stahreg` uses
+`stcox, efron` for the same reason.
+
+Input checks: the function stops when `tau` exceeds the largest observed
+time (overall or within a censoring stratum), when the estimated
+censoring survival probability is zero for a subject whose weight is
+needed, when the covariates are collinear, or when no event is observed
+before `tau` under the log link. It warns when fewer than 10 subjects
+are at risk at `tau` (overall or within a censoring stratum), when the
+largest inverse probability of censoring weight exceeds 20, and when the
+Newton-Raphson iterations do not converge.
 
 ## References
 
-\#' Uno H, Tian L, Horiguchi M, Hattori S, Kehl KL. Regression models
-for average hazard. Biometrics. 2024; 80(2):ujae037. \<doi:
-10.1093/biomtc/ujae037\>
+Uno H, Tian L, Horiguchi M, Hattori S, Kehl KL. Regression models for
+average hazard. Biometrics. 2024; 80(2):ujae037.
+\<doi:10.1093/biomtc/ujae037\>
 
 ## Author
 
@@ -88,7 +137,7 @@ print(a1)
 #> 
 #> [1] "Link: log"
 #> Surv(time, status) ~ arm + edema + bili
-#> <environment: 0x10f458cd8>
+#> <environment: 0xa8767f4d0>
 #> 
 #>                Est      SE low_0.95 upp_0.95         Z       p
 #> Intercept -3.41306 0.20310 -3.81113 -3.01499 -16.80468 0.00000
@@ -103,7 +152,7 @@ print(a2)
 #> 
 #> [1] "Link: log"
 #> Surv(time, status) ~ arm + edema + bili
-#> <environment: 0x10f458cd8>
+#> <environment: 0xa8767f4d0>
 #> 
 #>                Est      SE low_0.95 upp_0.95         Z       p
 #> Intercept -3.40649 0.20717 -3.81254 -3.00043 -16.44264 0.00000
@@ -118,7 +167,7 @@ print(a3)
 #> 
 #> [1] "Link: log"
 #> Surv(time, status) ~ arm + edema + bili
-#> <environment: 0x10f458cd8>
+#> <environment: 0xa8767f4d0>
 #> 
 #>                Est      SE low_0.95 upp_0.95         Z       p
 #> Intercept -3.40686 0.21436 -3.82699 -2.98673 -15.89349 0.00000
@@ -134,7 +183,7 @@ print(a4)
 #> 
 #> [1] "Link: identity"
 #> Surv(time, status) ~ arm + edema + bili
-#> <environment: 0x10f458cd8>
+#> <environment: 0xa8767f4d0>
 #> 
 #>                Est      SE low_0.95 upp_0.95        Z       p
 #> Intercept -0.00139 0.01212 -0.02514  0.02236 -0.11466 0.90872

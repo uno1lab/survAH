@@ -114,7 +114,9 @@ cox1 = function(time, status, covariates, tau=NULL){
     }
     
     #--- Beta hat (sum of i.i.d. terms) ---
-    eta_beta_i = t(-solve(Ibeta)%*%tmp2)
+    #--- The influence function of beta hat is +Ibeta^{-1} sum_t {Z_i - S1(t)/S0(t)} dM_i(t);
+    #--- it agrees with n * residuals(coxph, type = "dfbeta"). The sign was reversed before 1.3.0.
+    eta_beta_i = t(solve(Ibeta)%*%tmp2)
   }
   
   if(ncov==1){
@@ -125,8 +127,8 @@ cox1 = function(time, status, covariates, tau=NULL){
     
     tmp1 = apply((t(vtm(as.matrix(covariates), t)) -  vtm(S1bar_per_S0bar, n)) * dMi, 1, sum)
     
-    #--- Beta hat (sum of i.i.d. terms) ---
-    eta_beta_i = -1/(Ibeta)*tmp1
+    #--- Beta hat (sum of i.i.d. terms), same sign convention as the multivariate case ---
+    eta_beta_i = 1/(Ibeta)*tmp1
   }
   #---------------------------
 
@@ -144,6 +146,17 @@ cox1 = function(time, status, covariates, tau=NULL){
   
   wk3            = vtm(breslow,n)
   Lam0           = apply(wk3*dNCi, 1, max)
+  
+  #--- int_0^{min(time_i, tau)} Ebar(u) dLambda0(u), with Ebar = S1bar/S0bar (n x ncov) ---
+  #--- Needed in ahreg() for the derivative of the IPCW with respect to the Cox coefficient,
+  #--- because the Breslow estimator itself depends on the estimated coefficient.
+  dLam0           = diff(c(0,breslow))
+  Ebar            = matrix(S1bar_per_S0bar, nrow=ncov)
+  Ebar[, S0bar==0] = 0
+  cumEbar         = Ebar * vtm(dLam0, ncov)
+  cumEbar         = matrix(t(apply(cumEbar, 1, cumsum)), nrow=ncov)
+  intEbar         = dNCi %*% t(cumEbar)
+  
   Ghat           = exp(-Lam0*ebz)
   ipcw           = rep(0, n)
   ipcw           = 1/Ghat
@@ -161,6 +174,8 @@ cox1 = function(time, status, covariates, tau=NULL){
  Z$InvIbeta   = InvIbeta1
  Z$ipcw       = ipcw
  Z$Lam0.ebz   = Lam0*ebz
+ Z$Lam0       = Lam0
+ Z$intEbar    = intEbar
  Z$ebz        = ebz
  Z$eta_lam_i  = eta_lam_i  
  Z$eta_beta_i = eta_beta_i

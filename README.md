@@ -2,9 +2,10 @@
 
 # survAH: Survival Data Analysis using Average Hazard
 
-The survAH package performs two-sample comparisons based on average
-hazard with survival weight (AHSW) or general censoring-free incidence
-rate (CFIR).
+The survAH package performs one-sample estimation, two-sample
+comparisons (with or without stratification), and regression analysis
+based on the average hazard with survival weight (AHSW), also called the
+general censoring-free incidence rate (CFIR).
 
 ## Installation
 

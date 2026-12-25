@@ -11,7 +11,7 @@ ah1(time, status, tau, conf.int=0.95)
 
 \item{status}{A numeric vector indicating the event status; 1 = event occurred, 0 = right censored.}
 
-\item{tau}{A scalar specifying the end time point (\code{tau}) for calculating the average hazard. If \code{tau = NULL}, the default is the maximum time point at which the risk set size in both groups is at least 10.}
+\item{tau}{A scalar specifying the end time point (\code{tau}) for calculating the average hazard. \code{tau} must be specified.}
 
 \item{conf.int}{A numeric value specifying the confidence level for confidence intervals. The default is \code{0.95}.}
 }
@@ -38,8 +38,6 @@ Note that the confidence intervals for the t-year event rate and RMST are based 
 \examples{
 #====================================================================
 # cm214_pfs: The sample reconstructed data of the CheckMate214 study.
-# The code below reproduces the results reported by
-# Uno and Horiguchi (StatMed; 2023) in Table 6.
 #====================================================================
 D      = cm214_pfs
 time   = D$time
@@ -50,7 +48,7 @@ b = ah1(time=time, status=status, tau=tau, conf.int=0.95)
 print(b)
 }
 \references{
-Uno H and Horiguchi M. Ratio and difference of average hazard with survival weight: new measures to quantify survival benefit of new therapy. Statistics in Medicine. 2023;1-17. <doi:10.1002/sim.9651>
+Uno H and Horiguchi M. Ratio and difference of average hazard with survival weight: new measures to quantify survival benefit of new therapy. Statistics in Medicine. 2023; 42(7):936-952. <doi:10.1002/sim.9651>
 }
 \author{
 Hajime Uno, Miki Horiguchi

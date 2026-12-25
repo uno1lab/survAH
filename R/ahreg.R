@@ -21,12 +21,14 @@
 #' 
 #' Endpoint convention: an event recorded exactly at \code{tau} is counted as an event in [0, tau], following the usual convention that events precede censorings at tied times; it contributes person-time \code{tau} with weight 1/G(tau), where G is the estimated censoring survival function, the same weight as an observation censored at \code{tau}, which is taken to have survived beyond \code{tau} and contributes person-time \code{tau} only. This is the convention used by \code{\link{ah1}} and \code{\link{ah2}}. The sample estimating equation in Uno et al. (2024) is written with I(X < tau) under the continuous-time assumption, where ties at \code{tau} have probability zero; the population quantity, pr(T <= tau | Z), is the same under either convention.
 #' 
-#' Censoring model: with \code{cens_covs}, the censoring time distribution is modeled by a Cox model fitted with \code{coxph()} using Efron tie handling (\code{ties = "efron"}). The Stata implementation \code{stahreg} uses \code{stcox, efron} for the same reason.
+#' Censoring model: with \code{cens_covs}, the censoring time distribution is modeled by a Cox model fitted with \code{coxph()} using Efron tie handling (\code{ties = "efron"}). The Stata implementation \code{stahreg} uses \code{stcox, efron} and the SAS implementation ahreg uses PROC PHREG, ties=efron, for the same reason.
+#' 
+#' Standard errors: the variance estimator accounts for the estimation of the censoring distribution. Its calculation was corrected in version 1.3.0, so the standard errors, confidence intervals and p-values differ from those of earlier versions; the point estimates are unchanged.
 #' 
 #' Input checks: the function stops when \code{tau} exceeds the largest observed time (overall or within a censoring stratum), when the estimated censoring survival probability is zero for a subject whose weight is needed, when the covariates are collinear, or when no event is observed before \code{tau} under the log link. It warns when fewer than 10 subjects are at risk at \code{tau} (overall or within a censoring stratum), when the largest inverse probability of censoring weight exceeds 20, and when the Newton-Raphson iterations do not converge.
 #' @return an object of class ahreg.
 #' @return \item{result}{A table containing the coefficient estimates, standard errors, confidence intervals, z-values, and two-sided p-values for each predictor.}
-#' @return The object also carries attributes, including \code{beta} (the coefficient estimates), \code{beta.var} (their variance-covariance matrix), \code{ipcw} (the inverse probability of censoring weights), \code{ipcw_max} (the largest weight), \code{n_risk_tau} (the number of subjects at risk at \code{tau}), and \code{convergence_information} (a list with \code{convergence}, 0 if converged and 9 otherwise, \code{iterations}, and the iteration history).
+#' @return The object also carries attributes, including \code{beta} (the coefficient estimates), \code{beta.var} (their variance-covariance matrix), \code{ipcw} (the inverse probability of censoring weights), \code{ipcw_max} (the largest weight), \code{n_risk_tau} (the number of subjects at risk at \code{tau}), \code{convergence_information} (a list with \code{convergence}, 0 if converged and 9 otherwise, \code{iterations}, and the iteration history), and \code{variance_information} (a list with the components of the sandwich variance).
 
 
 #' @examples
@@ -180,7 +182,6 @@ ahreg <- function(formula, tau, data, link="log", conf.int=0.95, cens_strata=NUL
     if(is.null(covariates4cens)){
       wt        = rep(0,length(time))
       kmc_list  = list()
-      psii_list = list()
       
       for(i in 1:nstrata){
         idx = strata==unique_strata[i]
@@ -188,7 +189,6 @@ ahreg <- function(formula, tau, data, link="log", conf.int=0.95, cens_strata=NUL
         
         wt[idx]        = kmc$ipcw
         kmc_list[[i]]  = kmc
-        psii_list[[i]] = kmc$psii
       }
     }
 
@@ -341,41 +341,41 @@ ahreg <- function(formula, tau, data, link="log", conf.int=0.95, cens_strata=NUL
   #------------------------------------------------------
   if(is.null(covariates4cens)){
 
-    #--- K(beta,S) ---
-    psii_ks = matrix(NA, nrow=length(time), ncol=ncol(design_mat))
+    #--- Influence of the Kaplan-Meier estimate of the censoring distribution ---
+    #--- U_i = Z_i r_i w_i + (1/n_g) sum_{j in g} Z_j r_j w_j int_0^{t_j-} dM_i^C(u)/ybar_g(u),
+    #--- where g is the censoring stratum of subject i, r_i = I(T_i <= tau) - g(beta'Z_i) min(X_i, tau),
+    #--- M^C is the censoring martingale, ybar_g(u) = pr(X >= u) in stratum g, and t_j = min(X_j, tau).
+    #--- Before 1.3.0 the correction term was subtracted, lacked the factor 1/G(t_j), and counted
+    #--- a censoring at tau as a censoring event. kmcens2()$psii is no longer used here.
+    term1   = design_mat*(as.numeric(yy)%*%t(rep(1,length(beta))))
+    psii_ks = matrix(0, nrow=length(time), ncol=ncol(design_mat))
     
     for(i in 1:nstrata){
-      idx  = strata==unique_strata[i]
-      psii = psii_list[[i]]
-
-      #--- Distinct time points ---
-      distinct = unique(sort(c(time[idx],tau)))
+      idx = which(strata==unique_strata[i])
+      tt  = time[idx]
+      cc  = as.numeric(status[idx]==0 & tt<tau)
+      uu  = sort(unique(tt[cc==1]))
       
-      wk1      = t(vtm(time[idx], length(distinct)))
-      wk2      = vtm(distinct, sum(idx))
-      wk3      = (wk1 <= wk2)
-      
-      K_mat    = matrix(NA, nrow=ncol(design_mat), ncol=length(distinct)) 
-      dK_mat   = matrix(NA, nrow=ncol(design_mat), ncol=length(distinct)) 
-    
-      for(jj in 1:ncol(design_mat)){
-        yy2     = ((as.numeric(time[idx] < tau) + as.numeric(time[idx] == tau)*status[idx]) - gbeta[idx]*pmin(time[idx], tau))*wt[idx]*design_mat[idx,jj]
-        yy2_mat = t(vtm(yy2, ncol(wk3)))
+      if(length(uu)>0){
+        atrisk = outer(tt, uu, ">=")*1
+        ybar   = apply(atrisk, 2, mean)
+        dNc    = outer(tt, uu, "==")*cc
+        dLam   = apply(dNc, 2, sum)/apply(atrisk, 2, sum)
+        dMy    = (dNc - atrisk*vtm(dLam, length(idx)))/vtm(ybar, length(idx))
         
-        wk4        = wk3 * yy2_mat
-        wk5        = apply(wk4, 2, mean)
-        K_mat[jj,] = apply(wk3 * yy2_mat, 2, mean)
+        if(length(uu)==1){
+          cumA = matrix(dMy, ncol=1)
+        }else{
+          cumA = t(apply(dMy, 1, cumsum))
+        }
         
-        wk6                 = K_mat[jj,]
-        wk6[distinct > tau] = 0
-        wk7                 = diff(c(0,wk6))
-        dK_mat[jj,]         = wk7
+        kj    = findInterval(pmin(tt, tau), uu, left.open=TRUE)
+        Acols = cbind(0, cumA)[, kj+1, drop=FALSE]
+        psii_ks[idx,] = Acols %*% term1[idx,,drop=FALSE] / length(idx)
       }
-      
-      psii_ks[idx,] = psii%*%t(dK_mat)
     }
-  
-    Ui = design_mat*(yy%*%t(rep(1,length(beta)))) - psii_ks
+    
+    Ui = term1 + psii_ks
   }
 
   #------------------------------------------------------
@@ -387,38 +387,23 @@ ahreg <- function(formula, tau, data, link="log", conf.int=0.95, cens_strata=NUL
     wk1a  = ((as.numeric(time < tau) + as.numeric(time == tau)*status) - gbeta*pmin(time, tau))*wt
     term1 = t(vtm(wk1a,ncol(design_mat)))*design_mat
     
-    #--- 2nd term ---
-    wk2a    = ((as.numeric(time < tau) + as.numeric(time == tau)*status) - gbeta*pmin(time, tau))*wt*fc_cox$Lam0.ebz
+    #--- 2nd term: influence of the Cox coefficient of the censoring model ---
+    #--- (1/n) sum_i Z_i r_i w_i exp(gamma'W_i) int_0^{t_i} {W_i - Ebar(u)} dLambda0(u), t_i = min(X_i, tau).
+    #--- The Ebar part accounts for the dependence of the Breslow estimator on gamma hat;
+    #--- without it the variance was not invariant to shifting a censoring covariate.
+    wk2a    = ((as.numeric(time < tau) + as.numeric(time == tau)*status) - gbeta*pmin(time, tau))*wt*fc_cox$ebz
     wk2b    = t(vtm(wk2a,ncol(design_mat)))*design_mat
-    K_gamma = t(wk2b) %*% covariates4cens / length(time)
+    Wc      = as.matrix(covariates4cens)*as.numeric(fc_cox$Lam0) - fc_cox$intEbar
+    K_gamma = t(wk2b) %*% Wc / length(time)
     term2   = t(K_gamma %*% t(fc_cox$eta_beta_i))
     
-    #--- 3rd term ---
-      #--- K_lambda(S) ---
-	    distinct = fc_cox$distinct
-    	wk1      = t(vtm(time, length(distinct)))
-    	wk2      = vtm(distinct, length(time))
-    	wk3      = (wk1 >= wk2)*1
-    	K_mat    = matrix(NA, nrow=ncol(design_mat), ncol=length(distinct)) 
-    	dK_mat   = matrix(NA, nrow=ncol(design_mat), ncol=length(distinct)) 
-
-      for(jj in 1:ncol(design_mat)){
-        yy2      = ((as.numeric(time < tau) + as.numeric(time == tau)*status) - gbeta*pmin(time, tau))*wt*fc_cox$ebz*design_mat[,jj]
-        yy2_mat  = t(vtm(yy2, ncol(wk3))) ; 
-        wk4 = wk3 * yy2_mat
-        dim(yy2_mat)
-        dim(wk3)
-        dim(wk4)
-        wk5=apply(wk4,2,mean)
-        K_mat[jj,] = wk5
-        wk6 = K_mat[jj,]
-        wk6[distinct > tau]=0
-        wk7 = diff(c(0,wk6))
-        dK_mat[jj,] = wk7
-      }
-    	
-    term3 = fc_cox$eta_lam_i %*%t(dK_mat)
-    	
+    #--- 3rd term: influence of the baseline cumulative hazard of the censoring model ---
+    #--- (1/n) sum_i Z_i r_i w_i exp(gamma'W_i) eta_lam(t_i), evaluated at t_i with a positive sign.
+    #--- Before 1.3.0 this term was built from the difference of an at-risk type sum, which gave
+    #--- the opposite sign and shifted the evaluation point by one grid point.
+    kidx  = match(pmin(time, tau), fc_cox$distinct)
+    term3 = fc_cox$eta_lam_i[, kidx, drop=FALSE] %*% wk2b / length(time)
+    
     #--- Sum of i.i.d.  ---
     Ui = term1 + term2 + term3
   } 
@@ -444,6 +429,7 @@ ahreg <- function(formula, tau, data, link="log", conf.int=0.95, cens_strata=NUL
   variance_information$B = B
   variance_information$V = V
   variance_information$n = nrow(design_mat)
+  variance_information$Ui = Ui
   
 }
   

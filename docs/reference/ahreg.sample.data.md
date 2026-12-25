@@ -1,7 +1,7 @@
-# Generate a sample data from the pbc data
+# Generate sample data from the pbc data
 
-This is a function to retrieve 312 randomized patients from the pbc
-data.
+This is a function to retrieve data on the 312 randomized patients in
+the pbc data.
 
 ## Usage
 
@@ -18,20 +18,20 @@ ahreg.sample.data(t.unit="year")
 
 ## Value
 
-returns a data frame
+A data frame
 
 ## Details
 
-The function creates a sample dataset to illustrate the usage of the
+The function creates a sample data set to illustrate the usage of the
 function [`ahreg()`](https://www.uno1lab.com/survAH/reference/ahreg.md)
-in this package. The original pbc data in `survival` package consists of
-418 patients data. This function loads the pbc data, select the 312
-patients who were randomized. The status variable is edited, so that 1
-indicates death and 0 indicates alive.
+in this package. The original pbc data in the `survival` package
+includes 418 patients. This function loads the pbc data and select the
+312 patients who were randomized. The status variable is edited so that
+1 indicates death and 0 indicates alive.
 
 ## See also
 
-`pbc` in survival package
+`pbc` in the survival package
 
 ## Examples
 

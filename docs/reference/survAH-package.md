@@ -1,9 +1,12 @@
 # Survival Data Analysis using Average Hazard
 
-The survAH package performs two-sample comparisons based on average
-hazard with survival weight (AHSW) or general censoring-free incidence
-rate (CFIR) proposed by Uno and Horiguchi (2023)
-\<doi:10.1002/sim.9651\>.
+The survAH package performs one-sample estimation, two-sample
+comparisons (with or without stratification), and regression analysis
+based on the average hazard with survival weight (AHSW), also called the
+general censoring-free incidence rate (CFIR), proposed by Uno and
+Horiguchi (2023) \<doi:10.1002/sim.9651\>. The stratified analysis is
+described in Qian et al. (2025) \<doi:10.1002/sim.70056\>, and the
+regression models in Uno et al. (2024) \<doi:10.1093/biomtc/ujae037\>.
 
 ## References
 
@@ -37,9 +40,9 @@ survival survRM2 surv2sampleComp
 
 Authors:
 
+- Hajime Uno ([ORCID](https://orcid.org/0000-0003-0622-8471))
+
 - Miki Horiguchi <horiguchimiki@gmail.com>
   ([ORCID](https://orcid.org/0000-0002-9800-1954))
-
-- Hajime Uno ([ORCID](https://orcid.org/0000-0003-0622-8471))
 
 - Zihan Qian ([ORCID](https://orcid.org/0009-0006-1050-1847))

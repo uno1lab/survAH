@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Vignette for survAH package • survAH</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Vignette for survAH package">
 </head>
@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">survAH</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,7 +58,7 @@
 Horiguchi<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content='&lt;p&gt;Dana-Farber Cancer Institute, &lt;a href="mailto:horiguchimiki@gmail.com" class="email"&gt;horiguchimiki@gmail.com&lt;/a&gt;&lt;/p&gt;'><sup>2</sup></a>, Zihan Qian<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content='&lt;p&gt;Massachusetts General Hospital, &lt;a href="mailto:zihanqian16@gmail.com" class="email"&gt;zihanqian16@gmail.com&lt;/a&gt;&lt;/p&gt;'><sup>3</sup></a>
 </h4>
             
-            <h4 data-toc-skip class="date">November 21, 2026</h4>
+            <h4 data-toc-skip class="date">December 24, 2026</h4>
       
 
       <div class="d-none name"><code>vignette-survAH.Rmd</code></div>
@@ -117,7 +117,7 @@ the following scripts to the command line.</p>
 <p>To install the development version:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"devtools"</span><span class="op">)</span> <span class="co">#-- if the devtools package has not been installed</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"uno1lab/survAH"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"uno1lab/survAH"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="sample-reconstructed-data">2.2 Sample Reconstructed Data<a class="anchor" aria-label="anchor" href="#sample-reconstructed-data"></a>
@@ -151,11 +151,11 @@ is the treatment assignment indicator (1: Treatment group, 0: Control
 group).</p>
 <p>Below are the Kaplan-Meier estimates for the PFS for each treatment
 group.</p>
-<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-4-1.png" width="576"></p>
+<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="" width="576"></p>
 <p>The two survival curves showed similar trajectories up to six months,
 but after that, a difference appeared between the two groups. This is
 the so-called delayed difference pattern often seen in immunotherapy
-trials. The HR based on the traditional Cox’s method was 0.82 (0.95CI:
+trials. The HR based on the traditional Cox’s method was 0.82 (95% CI:
 0.68 to 0.99, p-value=0.037). Since the validity of the proportional
 hazards assumption was not clear in this study, there is no clear
 interpretation on the reported HR. Even if the proportional hazards
@@ -197,8 +197,8 @@ was discussed in Uno and Horiguchi (2023) [3]. The AHSW has a clear
 interpretation as the average person-time incidence rate on a given time
 window
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>τ</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">[0,\tau].</annotation></semantics></math>
-It can also be called as the general censoring-free incidence rate
-(CFIR) in contrast to the conventional person-time incidence rate that
+It can also be called the general censoring-free incidence rate (CFIR)
+in contrast to the conventional person-time incidence rate that
 potentially depends on an underlying study-specific censoring time
 distribution.</p>
 <p>From now on, we simply call the AHSW (or CFIR) the average hazard
@@ -311,10 +311,10 @@ in this example.</p>
 <span><span class="co">#&gt;                                Est. Lower 0.95 Upper 0.95 P-value</span></span>
 <span><span class="co">#&gt; Ratio of AH (arm1/arm0)       0.747      0.608      0.917   0.005</span></span>
 <span><span class="co">#&gt; Difference of AH (arm1-arm0) -0.017     -0.029     -0.005   0.006</span></span></code></pre></div>
-<p>The estimated AHs were 0.049 (0.95CI: 0.042 to 0.057) and 0.066
-(0.95CI: 0.057 to 0.076) for the treatment group and the control group,
-respectively. The ratio and difference of AH were 0.747 (0.95CI: 0.608
-to 0.917, p-value=0.005) and -0.017 (0.95CI: -0.029 to -0.005,
+<p>The estimated AHs were 0.049 (95% CI: 0.042 to 0.057) and 0.066 (95%
+CI: 0.057 to 0.076) for the treatment group and the control group,
+respectively. The ratio and difference of AH were 0.747 (95% CI: 0.608
+to 0.917, p-value=0.005) and -0.017 (95% CI: -0.029 to -0.005,
 p-value=0.006), respectively.</p>
 </div>
 <div class="section level2">
@@ -424,9 +424,9 @@ following analysis.</p>
 <p>Below are Kaplan-Meier plots of survival stratified by FLT3 mutation
 levels (A, B, C). These curves suggest potential heterogeneity in
 treatment effects across strata.</p>
-<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-10-1.png" width="576"></p>
-<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-11-1.png" width="576"></p>
-<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-12-1.png" width="576"></p>
+<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="" width="576"></p>
 <p>We now apply the <code><a href="../reference/ah2.html">ah2()</a></code> function from the
 <code>survAH</code> package to conduct a stratified AH analysis with
 FLT3 mutation levels as the stratification factor.</p>
@@ -459,7 +459,7 @@ then report results from both <em>unstratified</em> and
 <span>                tau <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>                strata <span class="op">=</span> <span class="va">myel_strata</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">myel_obj</span>,digit <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">myel_obj</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; The time window: [eta, tau] = [0, 3] was specified.</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -616,7 +616,7 @@ successfully treated, 1 = edema despite diuretic therapy),
 <strong>albumin</strong> (serum albumin in g/dl), and
 <strong>protime</strong> (standardized blood clotting time).</p>
 <p>Below is the KM estimate of time to death by treatment group.</p>
-<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-17-1.png" width="672"></p>
+<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="" width="672"></p>
 <p>In the following subsections (6.2, 6.3, and 6.4), we illustrate how
 to implement AH regression for each of the three censoring mechanisms,
 using the log link,
@@ -674,24 +674,24 @@ and two-sided p-values for each predictor.</p>
 <span><span class="co">#&gt; Surv(time, status) ~ arm + edema + bili</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;              Est    SE low_0.95 upp_0.95       Z     p</span></span>
-<span><span class="co">#&gt; Intercept -3.413 0.203   -3.811   -3.015 -16.805 0.000</span></span>
-<span><span class="co">#&gt; arm        0.297 0.217   -0.129    0.723   1.366 0.172</span></span>
-<span><span class="co">#&gt; edema      1.389 0.357    0.690    2.087   3.895 0.000</span></span>
-<span><span class="co">#&gt; bili       0.115 0.016    0.083    0.147   7.055 0.000</span></span></code></pre></div>
+<span><span class="co">#&gt; Intercept -3.413 0.188   -3.782   -3.044 -18.125 0.000</span></span>
+<span><span class="co">#&gt; arm        0.297 0.217   -0.128    0.722   1.369 0.171</span></span>
+<span><span class="co">#&gt; edema      1.389 0.356    0.690    2.087   3.898 0.000</span></span>
+<span><span class="co">#&gt; bili       0.115 0.016    0.084    0.146   7.229 0.000</span></span></code></pre></div>
 <p>In this example, the estimated coefficient for <strong>arm</strong>
 is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mtext mathvariant="normal">arm</mtext></msub><mo>=</mo><mn>0.297</mn></mrow><annotation encoding="application/x-tex">\hat{\beta}_{\text{arm}} = 0.297</annotation></semantics></math>.
 Under the log link, exponentiating this value yields the ratio of
 AH:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mtext mathvariant="normal">arm</mtext></msub><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>1.34</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
-\exp({\hat{\beta}}_{\text{arm}}) \approx 1.34.
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mtext mathvariant="normal">arm</mtext></msub><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>1.35</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\exp({\hat{\beta}}_{\text{arm}}) \approx 1.35.
 </annotation></semantics></math> This result can be summarized as:</p>
 <div style="text-align: center;">
-<p>The adjusted ratio of AH was 1.34 (95% CI: 0.88, 2.06;
-p-value=0.172).</p>
+<p>The adjusted ratio of AH was 1.35 (95% CI: 0.88, 2.06;
+p-value=0.171).</p>
 </div>
 <p>This indicates that, on average, the treatment group experienced a
-34% higher incidence rate of death than the placebo group over 7 years
+35% higher incidence rate of death than the placebo group over 7 years
 of follow-up, after adjusting for <strong>edema</strong> and
 <strong>bili</strong>.</p>
 </div>
@@ -735,10 +735,10 @@ ratio of AH, now adjusted for group-specific censoring mechanisms.</p>
 <span><span class="co">#&gt; Surv(time, status) ~ arm + edema + bili</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;              Est    SE low_0.95 upp_0.95       Z     p</span></span>
-<span><span class="co">#&gt; Intercept -3.406 0.207   -3.813   -3.000 -16.443 0.000</span></span>
-<span><span class="co">#&gt; arm        0.278 0.229   -0.171    0.728   1.214 0.225</span></span>
-<span><span class="co">#&gt; edema      1.392 0.358    0.690    2.093   3.890 0.000</span></span>
-<span><span class="co">#&gt; bili       0.115 0.016    0.083    0.147   7.044 0.000</span></span></code></pre></div>
+<span><span class="co">#&gt; Intercept -3.406 0.186   -3.770   -3.043 -18.350 0.000</span></span>
+<span><span class="co">#&gt; arm        0.278 0.206   -0.126    0.683   1.348 0.178</span></span>
+<span><span class="co">#&gt; edema      1.392 0.357    0.691    2.092   3.893 0.000</span></span>
+<span><span class="co">#&gt; bili       0.115 0.016    0.084    0.146   7.226 0.000</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="ah-regression-with-covariate-dependent-censoring">6.4 AH regression with covariate-dependent censoring<a class="anchor" aria-label="anchor" href="#ah-regression-with-covariate-dependent-censoring"></a>
@@ -767,10 +767,10 @@ follows:</p>
 <span><span class="co">#&gt; Surv(time, status) ~ arm + edema + bili</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;              Est    SE low_0.95 upp_0.95       Z     p</span></span>
-<span><span class="co">#&gt; Intercept -3.407 0.214   -3.827   -2.987 -15.893 0.000</span></span>
-<span><span class="co">#&gt; arm        0.300 0.234   -0.158    0.758   1.283 0.199</span></span>
-<span><span class="co">#&gt; edema      1.470 0.398    0.689    2.250   3.692 0.000</span></span>
-<span><span class="co">#&gt; bili       0.113 0.017    0.079    0.147   6.488 0.000</span></span></code></pre></div>
+<span><span class="co">#&gt; Intercept -3.407 0.184   -3.767   -3.047 -18.557 0.000</span></span>
+<span><span class="co">#&gt; arm        0.300 0.207   -0.105    0.705   1.451 0.147</span></span>
+<span><span class="co">#&gt; edema      1.470 0.326    0.831    2.108   4.513 0.000</span></span>
+<span><span class="co">#&gt; bili       0.113 0.016    0.082    0.143   7.273 0.000</span></span></code></pre></div>
 <p>Note that only one of <code>cens_strata</code> or
 <code>cens_covs</code> can be specified in the <strong>ahreg</strong>
 function.</p>
@@ -801,12 +801,12 @@ increase in covariate
 <span><span class="co">#&gt; Surv(time, status) ~ arm + edema + bili</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;              Est    SE low_0.95 upp_0.95      Z     p</span></span>
-<span><span class="co">#&gt; Intercept -0.001 0.012   -0.025    0.022 -0.115 0.909</span></span>
-<span><span class="co">#&gt; arm        0.004 0.016   -0.027    0.036  0.275 0.783</span></span>
-<span><span class="co">#&gt; edema      0.238 0.118    0.006    0.469  2.014 0.044</span></span>
-<span><span class="co">#&gt; bili       0.026 0.005    0.017    0.035  5.492 0.000</span></span></code></pre></div>
+<span><span class="co">#&gt; Intercept -0.001 0.011   -0.023    0.021 -0.124 0.902</span></span>
+<span><span class="co">#&gt; arm        0.004 0.014   -0.024    0.033  0.306 0.759</span></span>
+<span><span class="co">#&gt; edema      0.238 0.081    0.079    0.397  2.930 0.003</span></span>
+<span><span class="co">#&gt; bili       0.026 0.005    0.017    0.035  5.652 0.000</span></span></code></pre></div>
 <p>In this example, a coefficient of 0.004 for <strong>arm</strong> (95%
-CI: –0.027, 0.036; p-value=0.783) indicates that the AH in the treatment
+CI: –0.024, 0.033; p-value=0.759) indicates that the AH in the treatment
 group is 0.004 units (death events per person-year) higher than in the
 placebo group at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">\tau = 7</annotation></semantics></math>,
@@ -878,7 +878,7 @@ PMC6133743.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.3.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

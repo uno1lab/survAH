@@ -102,7 +102,7 @@ group.
 The two survival curves showed similar trajectories up to six months,
 but after that, a difference appeared between the two groups. This is
 the so-called delayed difference pattern often seen in immunotherapy
-trials. The HR based on the traditional Cox’s method was 0.82 (0.95CI:
+trials. The HR based on the traditional Cox’s method was 0.82 (95% CI:
 0.68 to 0.99, p-value=0.037). Since the validity of the proportional
 hazards assumption was not clear in this study, there is no clear
 interpretation on the reported HR. Even if the proportional hazards
@@ -131,10 +131,10 @@ gives the AHSW
 The detailed motivation for using $`S(t)`$ as $`w(t)`$ was discussed in
 Uno and Horiguchi (2023) \[3\]. The AHSW has a clear interpretation as
 the average person-time incidence rate on a given time window
-$`[0,\tau].`$ It can also be called as the general censoring-free
-incidence rate (CFIR) in contrast to the conventional person-time
-incidence rate that potentially depends on an underlying study-specific
-censoring time distribution.
+$`[0,\tau].`$ It can also be called the general censoring-free incidence
+rate (CFIR) in contrast to the conventional person-time incidence rate
+that potentially depends on an underlying study-specific censoring time
+distribution.
 
 From now on, we simply call the AHSW (or CFIR) the average hazard (AH).
 The AH is denoted by the ratio of cumulative incidence probability and
@@ -245,10 +245,10 @@ print(obj, digits=3)
 #> Difference of AH (arm1-arm0) -0.017     -0.029     -0.005   0.006
 ```
 
-The estimated AHs were 0.049 (0.95CI: 0.042 to 0.057) and 0.066 (0.95CI:
+The estimated AHs were 0.049 (95% CI: 0.042 to 0.057) and 0.066 (95% CI:
 0.057 to 0.076) for the treatment group and the control group,
-respectively. The ratio and difference of AH were 0.747 (0.95CI: 0.608
-to 0.917, p-value=0.005) and -0.017 (0.95CI: -0.029 to -0.005,
+respectively. The ratio and difference of AH were 0.747 (95% CI: 0.608
+to 0.917, p-value=0.005) and -0.017 (95% CI: -0.029 to -0.005,
 p-value=0.006), respectively.
 
 ## 5 Stratified analysis using the AH and its implementation
@@ -393,7 +393,7 @@ myel_obj <- ah2(time = myel_time,
                 tau = 3,
                 strata = myel_strata)
 
-print(myel_obj,digit = 3)
+print(myel_obj, digits = 3)
 #> 
 #> The time window: [eta, tau] = [0, 3] was specified.
 #> 
@@ -583,10 +583,10 @@ print(a1, digits=3)
 #> Surv(time, status) ~ arm + edema + bili
 #> 
 #>              Est    SE low_0.95 upp_0.95       Z     p
-#> Intercept -3.413 0.203   -3.811   -3.015 -16.805 0.000
-#> arm        0.297 0.217   -0.129    0.723   1.366 0.172
-#> edema      1.389 0.357    0.690    2.087   3.895 0.000
-#> bili       0.115 0.016    0.083    0.147   7.055 0.000
+#> Intercept -3.413 0.188   -3.782   -3.044 -18.125 0.000
+#> arm        0.297 0.217   -0.128    0.722   1.369 0.171
+#> edema      1.389 0.356    0.690    2.087   3.898 0.000
+#> bili       0.115 0.016    0.084    0.146   7.229 0.000
 ```
 
 In this example, the estimated coefficient for **arm** is
@@ -594,13 +594,13 @@ $`\hat{\beta}_{\text{arm}} = 0.297`$. Under the log link, exponentiating
 this value yields the ratio of AH:
 
 ``` math
-\exp({\hat{\beta}}_{\text{arm}}) \approx 1.34.
+\exp({\hat{\beta}}_{\text{arm}}) \approx 1.35.
 ```
 This result can be summarized as:
 
-The adjusted ratio of AH was 1.34 (95% CI: 0.88, 2.06; p-value=0.172).
+The adjusted ratio of AH was 1.35 (95% CI: 0.88, 2.06; p-value=0.171).
 
-This indicates that, on average, the treatment group experienced a 34%
+This indicates that, on average, the treatment group experienced a 35%
 higher incidence rate of death than the placebo group over 7 years of
 follow-up, after adjusting for **edema** and **bili**.
 
@@ -648,10 +648,10 @@ print(a2, digits = 3)
 #> Surv(time, status) ~ arm + edema + bili
 #> 
 #>              Est    SE low_0.95 upp_0.95       Z     p
-#> Intercept -3.406 0.207   -3.813   -3.000 -16.443 0.000
-#> arm        0.278 0.229   -0.171    0.728   1.214 0.225
-#> edema      1.392 0.358    0.690    2.093   3.890 0.000
-#> bili       0.115 0.016    0.083    0.147   7.044 0.000
+#> Intercept -3.406 0.186   -3.770   -3.043 -18.350 0.000
+#> arm        0.278 0.206   -0.126    0.683   1.348 0.178
+#> edema      1.392 0.357    0.691    2.092   3.893 0.000
+#> bili       0.115 0.016    0.084    0.146   7.226 0.000
 ```
 
 ### 6.4 AH regression with covariate-dependent censoring
@@ -684,10 +684,10 @@ print(a3, digits = 3)
 #> Surv(time, status) ~ arm + edema + bili
 #> 
 #>              Est    SE low_0.95 upp_0.95       Z     p
-#> Intercept -3.407 0.214   -3.827   -2.987 -15.893 0.000
-#> arm        0.300 0.234   -0.158    0.758   1.283 0.199
-#> edema      1.470 0.398    0.689    2.250   3.692 0.000
-#> bili       0.113 0.017    0.079    0.147   6.488 0.000
+#> Intercept -3.407 0.184   -3.767   -3.047 -18.557 0.000
+#> arm        0.300 0.207   -0.105    0.705   1.451 0.147
+#> edema      1.470 0.326    0.831    2.108   4.513 0.000
+#> bili       0.113 0.016    0.082    0.143   7.273 0.000
 ```
 
 Note that only one of `cens_strata` or `cens_covs` can be specified in
@@ -721,14 +721,14 @@ print(a4, digits = 3)
 #> Surv(time, status) ~ arm + edema + bili
 #> 
 #>              Est    SE low_0.95 upp_0.95      Z     p
-#> Intercept -0.001 0.012   -0.025    0.022 -0.115 0.909
-#> arm        0.004 0.016   -0.027    0.036  0.275 0.783
-#> edema      0.238 0.118    0.006    0.469  2.014 0.044
-#> bili       0.026 0.005    0.017    0.035  5.492 0.000
+#> Intercept -0.001 0.011   -0.023    0.021 -0.124 0.902
+#> arm        0.004 0.014   -0.024    0.033  0.306 0.759
+#> edema      0.238 0.081    0.079    0.397  2.930 0.003
+#> bili       0.026 0.005    0.017    0.035  5.652 0.000
 ```
 
-In this example, a coefficient of 0.004 for **arm** (95% CI: –0.027,
-0.036; p-value=0.783) indicates that the AH in the treatment group is
+In this example, a coefficient of 0.004 for **arm** (95% CI: –0.024,
+0.033; p-value=0.759) indicates that the AH in the treatment group is
 0.004 units (death events per person-year) higher than in the placebo
 group at $`\tau = 7`$, after adjusting for **edema** and **bili**.
 

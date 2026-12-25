@@ -23,8 +23,7 @@ ah1(time, status, tau, conf.int=0.95)
 - tau:
 
   A scalar specifying the end time point (`tau`) for calculating the
-  average hazard. If `tau = NULL`, the default is the maximum time point
-  at which the risk set size in both groups is at least 10.
+  average hazard. `tau` must be specified.
 
 - conf.int:
 
@@ -75,7 +74,8 @@ surv2sampleComp or survRM2 packages.
 
 Uno H and Horiguchi M. Ratio and difference of average hazard with
 survival weight: new measures to quantify survival benefit of new
-therapy. Statistics in Medicine. 2023;1-17. \<doi:10.1002/sim.9651\>
+therapy. Statistics in Medicine. 2023; 42(7):936-952.
+\<doi:10.1002/sim.9651\>
 
 ## Author
 
@@ -86,8 +86,6 @@ Hajime Uno, Miki Horiguchi
 ``` r
 #====================================================================
 # cm214_pfs: The sample reconstructed data of the CheckMate214 study.
-# The code below reproduces the results reported by
-# Uno and Horiguchi (StatMed; 2023) in Table 6.
 #====================================================================
 D      = cm214_pfs
 time   = D$time

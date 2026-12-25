@@ -8,9 +8,9 @@
 #' @author Hajime Uno, Miki Horiguchi, Zihan Qian
 #' @references
 #' Uno H and Horiguchi M. Ratio and difference of average hazard with survival weight: new measures to quantify survival benefit of new therapy. Statistics in Medicine. 2023; 42(7):936-952. <doi:10.1002/sim.9651>
-
+#'
 #' Horiguchi M, Tian L, Kehl KL, Uno H. Assessing delayed treatment benefits of immunotherapy using long-term average hazard: a novel test/estimation approach. Lifetime Data Anal. 2025; 31(4):784-809. <doi:10.1007/s10985-025-09671-0>
-
+#'
 #' Qian Z, Tian L, Horiguchi M, Uno H. A novel stratified analysis method for testing and estimating overall treatment effects on time-to-event outcomes using average hazard with survival weight. Stat Med. 2025; 44(7):e70056. <doi:10.1002/sim.70056>
 #' @usage ah2(time, status, arm, tau=NULL, conf.int=0.95, eta=0, strata=NULL)
 #' @param time A numeric vector of follow-up times for right-censored data.
@@ -50,7 +50,7 @@
 #' 
 #' 
 #' # The code below reproduces the results reported by
-#' # Horiguchi M, Tian L, Kehl K.L, Uno H (arXiv; 2024) in Table 3.
+#' # Horiguchi M, Tian L, Kehl KL, Uno H (Lifetime Data Anal; 2025) in Table 3.
 #' b = ah2(time=time, status=status, arm=arm, tau=21, conf.int=0.95, eta=7)
 #' print(b, digits=3)
 #' 
@@ -61,7 +61,7 @@
 #' D      = myeloid
 #' time   = D$futime/365.25
 #' status = D$death
-#' arm    = as.numeric(D$trt=="A")
+#' arm    = as.numeric(D$trt=="B")
 #' tau    = 3
 #' strata = as.numeric(D$flt3)
 #' 

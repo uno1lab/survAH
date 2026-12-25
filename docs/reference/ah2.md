@@ -114,14 +114,17 @@ p-values for the two-sided tests based on the RAH and DAH.
 Uno H and Horiguchi M. Ratio and difference of average hazard with
 survival weight: new measures to quantify survival benefit of new
 therapy. Statistics in Medicine. 2023; 42(7):936-952.
-\<doi:10.1002/sim.9651\> Horiguchi M, Tian L, Kehl KL, Uno H. Assessing
-delayed treatment benefits of immunotherapy using long-term average
-hazard: a novel test/estimation approach. Lifetime Data Anal. 2025;
-31(4):784-809. \<doi:10.1007/s10985-025-09671-0\> Qian Z, Tian L,
-Horiguchi M, Uno H. A novel stratified analysis method for testing and
-estimating overall treatment effects on time-to-event outcomes using
-average hazard with survival weight. Stat Med. 2025; 44(7):e70056.
-\<doi:10.1002/sim.70056\>
+\<doi:10.1002/sim.9651\>
+
+Horiguchi M, Tian L, Kehl KL, Uno H. Assessing delayed treatment
+benefits of immunotherapy using long-term average hazard: a novel
+test/estimation approach. Lifetime Data Anal. 2025; 31(4):784-809.
+\<doi:10.1007/s10985-025-09671-0\>
+
+Qian Z, Tian L, Horiguchi M, Uno H. A novel stratified analysis method
+for testing and estimating overall treatment effects on time-to-event
+outcomes using average hazard with survival weight. Stat Med. 2025;
+44(7):e70056. \<doi:10.1002/sim.70056\>
 
 ## Author
 
@@ -165,7 +168,7 @@ print(a, digits=3)
 
 
 # The code below reproduces the results reported by
-# Horiguchi M, Tian L, Kehl K.L, Uno H (arXiv; 2024) in Table 3.
+# Horiguchi M, Tian L, Kehl KL, Uno H (Lifetime Data Anal; 2025) in Table 3.
 b = ah2(time=time, status=status, arm=arm, tau=21, conf.int=0.95, eta=7)
 print(b, digits=3)
 #> 
@@ -195,7 +198,7 @@ print(b, digits=3)
 D      = myeloid
 time   = D$futime/365.25
 status = D$death
-arm    = as.numeric(D$trt=="A")
+arm    = as.numeric(D$trt=="B")
 tau    = 3
 strata = as.numeric(D$flt3)
 
@@ -206,41 +209,41 @@ print(b, digits=3)
 #> 
 #> Number of observations: 
 #>         total arm0 arm1
-#> strata1   149   75   74
-#> strata2   319  165  154
+#> strata1   149   74   75
+#> strata2   319  154  165
 #> strata3   178   89   89
-#> total     646  329  317
+#> total     646  317  329
 #> 
 #> 
 #>      Total N Event by tau Censor by tau At risk at tau
-#> arm0     329          142            18            169
-#> arm1     317          160            28            129
+#> arm0     317          160            28            129
+#> arm1     329          142            18            169
 #> 
 #> 
 #> <Unstratified analysis> Average Hazard (AH) by arm: 
 #>            Est. Lower 0.95 Upper 0.95
-#> AH (arm0) 0.207      0.175      0.246
-#> AH (arm1) 0.290      0.245      0.343
+#> AH (arm0) 0.290      0.245      0.343
+#> AH (arm1) 0.207      0.175      0.246
 #> 
 #> 
 #> <Unstratified analysis> Between-group contrast: 
-#>                               Est. Lower 0.95 Upper 0.95 P-value
-#> Ratio of AH (arm1/arm0)      1.398      1.099      1.777   0.006
-#> Difference of AH (arm1-arm0) 0.082      0.022      0.143   0.007
+#>                                Est. Lower 0.95 Upper 0.95 P-value
+#> Ratio of AH (arm1/arm0)       0.715      0.563      0.910   0.006
+#> Difference of AH (arm1-arm0) -0.082     -0.143     -0.022   0.007
 #> 
 #> 
 #> <Stratified analysis> Average Hazard (AH) by arm: 
 #>            Est. Lower 0.95 (orginal scale) Upper 0.95 (orginal scale)
-#> AH (arm0) 0.207                      0.170                      0.243
-#> AH (arm1) 0.286                      0.235                      0.337
+#> AH (arm0) 0.286                      0.235                      0.337
+#> AH (arm1) 0.207                      0.170                      0.243
 #>           Lower 0.95 (based on log scale) Upper 0.95 (based on log scale)
-#> AH (arm0)                           0.173                           0.247
-#> AH (arm1)                           0.239                           0.342
+#> AH (arm0)                           0.239                           0.342
+#> AH (arm1)                           0.173                           0.247
 #> 
 #> 
 #> <Stratified analysis> Between-group contrast: 
-#>                               Est. Lower 0.95 Upper 0.95 P-value
-#> Ratio of AH (arm1/arm0)      1.383      1.076      1.778   0.011
-#> Difference of AH (arm1-arm0) 0.079      0.016      0.142   0.013
+#>                                Est. Lower 0.95 Upper 0.95 P-value
+#> Ratio of AH (arm1/arm0)       0.723      0.562      0.930   0.011
+#> Difference of AH (arm1-arm0) -0.079     -0.142     -0.016   0.013
  
 ```

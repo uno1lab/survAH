@@ -31,7 +31,7 @@ an object of class ahreg.
 
 \item{result}{A table containing the coefficient estimates, standard errors, confidence intervals, z-values, and two-sided p-values for each predictor.}
 
-The object also carries attributes, including \code{beta} (the coefficient estimates), \code{beta.var} (their variance-covariance matrix), \code{ipcw} (the inverse probability of censoring weights), \code{ipcw_max} (the largest weight), \code{n_risk_tau} (the number of subjects at risk at \code{tau}), and \code{convergence_information} (a list with \code{convergence}, 0 if converged and 9 otherwise, \code{iterations}, and the iteration history).
+The object also carries attributes, including \code{beta} (the coefficient estimates), \code{beta.var} (their variance-covariance matrix), \code{ipcw} (the inverse probability of censoring weights), \code{ipcw_max} (the largest weight), \code{n_risk_tau} (the number of subjects at risk at \code{tau}), \code{convergence_information} (a list with \code{convergence}, 0 if converged and 9 otherwise, \code{iterations}, and the iteration history), and \code{variance_information} (a list with the components of the sandwich variance).
 }
 \description{
 The \code{ahreg} function performs a regression analysis for the average hazard (AH).
@@ -43,7 +43,9 @@ The data must have one record per subject with entry at time zero, right censori
 
 Endpoint convention: an event recorded exactly at \code{tau} is counted as an event in [0, tau], following the usual convention that events precede censorings at tied times; it contributes person-time \code{tau} with weight 1/G(tau), where G is the estimated censoring survival function, the same weight as an observation censored at \code{tau}, which is taken to have survived beyond \code{tau} and contributes person-time \code{tau} only. This is the convention used by \code{\link{ah1}} and \code{\link{ah2}}. The sample estimating equation in Uno et al. (2024) is written with I(X < tau) under the continuous-time assumption, where ties at \code{tau} have probability zero; the population quantity, pr(T <= tau | Z), is the same under either convention.
 
-Censoring model: with \code{cens_covs}, the censoring time distribution is modeled by a Cox model fitted with \code{coxph()} using Efron tie handling (\code{ties = "efron"}). The Stata implementation \code{stahreg} uses \code{stcox, efron} for the same reason.
+Censoring model: with \code{cens_covs}, the censoring time distribution is modeled by a Cox model fitted with \code{coxph()} using Efron tie handling (\code{ties = "efron"}). The Stata implementation \code{stahreg} uses \code{stcox, efron} and the SAS implementation ahreg uses PROC PHREG, ties=efron, for the same reason.
+
+Standard errors: the variance estimator accounts for the estimation of the censoring distribution. Its calculation was corrected in version 1.3.0, so the standard errors, confidence intervals and p-values differ from those of earlier versions; the point estimates are unchanged.
 
 Input checks: the function stops when \code{tau} exceeds the largest observed time (overall or within a censoring stratum), when the estimated censoring survival probability is zero for a subject whose weight is needed, when the covariates are collinear, or when no event is observed before \code{tau} under the log link. It warns when fewer than 10 subjects are at risk at \code{tau} (overall or within a censoring stratum), when the largest inverse probability of censoring weight exceeds 20, and when the Newton-Raphson iterations do not converge.
 }

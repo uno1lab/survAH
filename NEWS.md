@@ -1,3 +1,15 @@
+# survAH version 1.3.0 (2026-12-24)
+
+### Bug fixes
+* *ahreg()*: corrected the standard errors for all censoring options (Kaplan-Meier, *cens_strata*, *cens_covs*). The terms that account for the estimation of the censoring distribution were calculated incorrectly. Point estimates are unchanged; standard errors, confidence intervals and p-values change. *ah1()* and *ah2()* are not affected.
+
+### Changes
+* *ahreg()* returns the i.i.d. contributions of the estimating function as *variance_information$Ui*.
+
+* Made minor updates to the vignette.
+
+---
+
 # survAH version 1.2.1 (2026-11-21)
 
 ### Changes

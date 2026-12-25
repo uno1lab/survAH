@@ -70,9 +70,11 @@ an object of class ahreg.
 The object also carries attributes, including `beta` (the coefficient
 estimates), `beta.var` (their variance-covariance matrix), `ipcw` (the
 inverse probability of censoring weights), `ipcw_max` (the largest
-weight), `n_risk_tau` (the number of subjects at risk at `tau`), and
+weight), `n_risk_tau` (the number of subjects at risk at `tau`),
 `convergence_information` (a list with `convergence`, 0 if converged and
-9 otherwise, `iterations`, and the iteration history).
+9 otherwise, `iterations`, and the iteration history), and
+`variance_information` (a list with the components of the sandwich
+variance).
 
 ## Details
 
@@ -100,7 +102,13 @@ same under either convention.
 Censoring model: with `cens_covs`, the censoring time distribution is
 modeled by a Cox model fitted with `coxph()` using Efron tie handling
 (`ties = "efron"`). The Stata implementation `stahreg` uses
-`stcox, efron` for the same reason.
+`stcox, efron` and the SAS implementation ahreg uses PROC PHREG,
+ties=efron, for the same reason.
+
+Standard errors: the variance estimator accounts for the estimation of
+the censoring distribution. Its calculation was corrected in version
+1.3.0, so the standard errors, confidence intervals and p-values differ
+from those of earlier versions; the point estimates are unchanged.
 
 Input checks: the function stops when `tau` exceeds the largest observed
 time (overall or within a censoring stratum), when the estimated
@@ -137,13 +145,13 @@ print(a1)
 #> 
 #> [1] "Link: log"
 #> Surv(time, status) ~ arm + edema + bili
-#> <environment: 0xa8767f4d0>
+#> <environment: 0x7c5563d888>
 #> 
-#>                Est      SE low_0.95 upp_0.95         Z       p
-#> Intercept -3.41306 0.20310 -3.81113 -3.01499 -16.80468 0.00000
-#> arm        0.29691 0.21736 -0.12911  0.72293   1.36598 0.17194
-#> edema      1.38853 0.35653  0.68974  2.08731   3.89457 0.00010
-#> bili       0.11498 0.01630  0.08304  0.14692   7.05514 0.00000
+#>                Est      SE low_0.95 upp_0.95         Z      p
+#> Intercept -3.41306 0.18831 -3.78213 -3.04399 -18.12500 0.0000
+#> arm        0.29691 0.21693 -0.12827  0.72209   1.36868 0.1711
+#> edema      1.38853 0.35624  0.69031  2.08675   3.89773 0.0001
+#> bili       0.11498 0.01590  0.08381  0.14615   7.22933 0.0000
 
 #-- Group specific censoring
 a2 = ahreg(Surv(time,status) ~ arm + edema + bili, tau=7, data=D, cens_strata="arm")
@@ -152,13 +160,13 @@ print(a2)
 #> 
 #> [1] "Link: log"
 #> Surv(time, status) ~ arm + edema + bili
-#> <environment: 0xa8767f4d0>
+#> <environment: 0x7c5563d888>
 #> 
 #>                Est      SE low_0.95 upp_0.95         Z       p
-#> Intercept -3.40649 0.20717 -3.81254 -3.00043 -16.44264 0.00000
-#> arm        0.27832 0.22935 -0.17119  0.72783   1.21354 0.22492
-#> edema      1.39166 0.35774  0.69050  2.09283   3.89011 0.00010
-#> bili       0.11507 0.01634  0.08305  0.14709   7.04357 0.00000
+#> Intercept -3.40649 0.18564 -3.77034 -3.04263 -18.34955 0.00000
+#> arm        0.27832 0.20648 -0.12638  0.68301   1.34792 0.17768
+#> edema      1.39166 0.35745  0.69108  2.09224   3.89335 0.00010
+#> bili       0.11507 0.01592  0.08386  0.14628   7.22620 0.00000
 
 #-- Covariate dependent censoring via Cox 
 a3 = ahreg(Surv(time,status) ~ arm + edema + bili, tau=7, data=D, cens_covs=c("arm","edema"))
@@ -167,13 +175,13 @@ print(a3)
 #> 
 #> [1] "Link: log"
 #> Surv(time, status) ~ arm + edema + bili
-#> <environment: 0xa8767f4d0>
+#> <environment: 0x7c5563d888>
 #> 
 #>                Est      SE low_0.95 upp_0.95         Z       p
-#> Intercept -3.40686 0.21436 -3.82699 -2.98673 -15.89349 0.00000
-#> arm        0.29992 0.23368 -0.15809  0.75793   1.28347 0.19933
-#> edema      1.46953 0.39803  0.68941  2.24965   3.69203 0.00022
-#> bili       0.11277 0.01738  0.07870  0.14684   6.48750 0.00000
+#> Intercept -3.40686 0.18359 -3.76670 -3.04702 -18.55652 0.00000
+#> arm        0.29992 0.20664 -0.10509  0.70494   1.45140 0.14667
+#> edema      1.46953 0.32564  0.83128  2.10778   4.51269 0.00001
+#> bili       0.11277 0.01550  0.08238  0.14316   7.27343 0.00000
 
 #-- Covariate dependent censoring via Cox (identity link)
 a4 = ahreg(Surv(time,status) ~ arm + edema + bili, tau=7, data=D, cens_covs=c("arm","edema"), 
@@ -183,12 +191,12 @@ print(a4)
 #> 
 #> [1] "Link: identity"
 #> Surv(time, status) ~ arm + edema + bili
-#> <environment: 0xa8767f4d0>
+#> <environment: 0x7c5563d888>
 #> 
 #>                Est      SE low_0.95 upp_0.95        Z       p
-#> Intercept -0.00139 0.01212 -0.02514  0.02236 -0.11466 0.90872
-#> arm        0.00442 0.01609 -0.02712  0.03597  0.27485 0.78343
-#> edema      0.23775 0.11805  0.00638  0.46912  2.01402 0.04401
-#> bili       0.02609 0.00475  0.01678  0.03541  5.49178 0.00000
+#> Intercept -0.00139 0.01125 -0.02344  0.02066 -0.12351 0.90170
+#> arm        0.00442 0.01445 -0.02389  0.03274  0.30618 0.75947
+#> edema      0.23775 0.08115  0.07870  0.39680  2.92980 0.00339
+#> bili       0.02609 0.00462  0.01704  0.03514  5.65167 0.00000
 
 ```

@@ -1,15 +1,15 @@
 #' @name ahreg.sample.data
 #' @aliases  ahreg.sample.data
-#' @title Generate a sample data from the pbc data
-#' @description This is a function to retrieve 312 randomized patients from the pbc data.
+#' @title Generate sample data from the pbc data
+#' @description This is a function to retrieve data on the 312 randomized patients in the pbc data.
 #' @usage ahreg.sample.data(t.unit="year")
 #' @param t.unit Specify the time unit. It supports "year" (default), "month", and "day".
-#' @details The function creates a sample dataset to illustrate the usage of the function \code{ahreg()} in this package.
-#' The original pbc data in \code{survival} package consists of 418 patients data.
-#' This function loads the pbc data, select the 312 patients who were randomized.
-#' The status variable is edited, so that 1 indicates death and 0 indicates alive.
-#' @return returns a data frame
-#' @seealso \code{pbc} in survival package
+#' @details The function creates a sample data set to illustrate the usage of the function \code{ahreg()} in this package.
+#' The original pbc data in the \code{survival} package includes 418 patients.
+#' This function loads the pbc data and select the 312 patients who were randomized.
+#' The status variable is edited so that 1 indicates death and 0 indicates alive.
+#' @return A data frame
+#' @seealso \code{pbc} in the survival package
 #' @examples
 #' D=ahreg.sample.data()
 #' head(D)

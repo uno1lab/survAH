@@ -1,0 +1,51 @@
+{
+  "title": "survAH: Survival Data Analysis using Average Hazard",
+  "upload_type": "software",
+  "description": "Performs one-sample estimation, two-sample comparisons (with or without stratification), and regression analysis based on the average hazard with survival weight (AHSW), also called the general censoring-free incidence rate (CFIR), proposed by Uno and Horiguchi (2023) (doi:10.1002/sim.9651). The stratified analysis is described in Qian et al. (2025) (doi:10.1002/sim.70056), and the regression models in Uno et al. (2024) (doi:10.1093/biomtc/ujae037).",
+  "creators": [
+    {
+      "name": "Uno, Hajime",
+      "affiliation": "Dana-Farber Cancer Institute/Harvard Medical School",
+      "orcid": "0000-0003-0622-8471"
+    },
+    {
+      "name": "Horiguchi, Miki",
+      "affiliation": "Dana-Farber Cancer Institute",
+      "orcid": "0000-0002-9800-1954"
+    },
+    {
+      "name": "Qian, Zihan",
+      "affiliation": "Massachusetts General Hospital",
+      "orcid": "0009-0006-1050-1847"
+    }
+  ],
+  "license": "GPL-2.0-only",
+  "access_right": "open",
+  "keywords": [
+    "survival analysis",
+    "average hazard",
+    "average hazard with survival weight",
+    "censoring-free incidence rate",
+    "R package"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1002/sim.9651",
+      "scheme": "doi",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1002/sim.70056",
+      "scheme": "doi",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1093/biomtc/ujae037",
+      "scheme": "doi",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ]
+}

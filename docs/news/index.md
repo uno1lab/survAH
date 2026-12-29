@@ -1,5 +1,24 @@
 # Changelog
 
+## survAH version 1.3.1 (2026-12-29)
+
+#### Bug fixes
+
+- *ah2()* with *strata*: corrected the standard errors of the proposed
+  stratified analysis (the adjusted average hazard of each arm, and the
+  ratio and difference of the adjusted average hazards). The variance
+  formula used so far holds only when the average hazard is the same in
+  all strata. Point estimates are unchanged; standard errors, confidence
+  intervals and p-values of the proposed stratified analysis change. The
+  unstratified analysis, the conventional stratified analysis, *ah1()*
+  and *ahreg()* are not affected.
+
+#### Changes
+
+- Updated the results of the stratified analysis quoted in the vignette.
+
+------------------------------------------------------------------------
+
 ## survAH version 1.3.0 (2026-12-24)
 
 #### Bug fixes

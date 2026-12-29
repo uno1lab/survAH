@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">survAH</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,7 +58,7 @@
 Horiguchi<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content='&lt;p&gt;Dana-Farber Cancer Institute, &lt;a href="mailto:horiguchimiki@gmail.com" class="email"&gt;horiguchimiki@gmail.com&lt;/a&gt;&lt;/p&gt;'><sup>2</sup></a>, Zihan Qian<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content='&lt;p&gt;Massachusetts General Hospital, &lt;a href="mailto:zihanqian16@gmail.com" class="email"&gt;zihanqian16@gmail.com&lt;/a&gt;&lt;/p&gt;'><sup>3</sup></a>
 </h4>
             
-            <h4 data-toc-skip class="date">December 24, 2026</h4>
+            <h4 data-toc-skip class="date">December 29, 2026</h4>
       
 
       <div class="d-none name"><code>vignette-survAH.Rmd</code></div>
@@ -117,7 +117,7 @@ the following scripts to the command line.</p>
 <p>To install the development version:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"devtools"</span><span class="op">)</span> <span class="co">#-- if the devtools package has not been installed</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"uno1lab/survAH"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"uno1lab/survAH"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="sample-reconstructed-data">2.2 Sample Reconstructed Data<a class="anchor" aria-label="anchor" href="#sample-reconstructed-data"></a>
@@ -151,7 +151,7 @@ is the treatment assignment indicator (1: Treatment group, 0: Control
 group).</p>
 <p>Below are the Kaplan-Meier estimates for the PFS for each treatment
 group.</p>
-<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" width="576"></p>
 <p>The two survival curves showed similar trajectories up to six months,
 but after that, a difference appeared between the two groups. This is
 the so-called delayed difference pattern often seen in immunotherapy
@@ -424,9 +424,9 @@ following analysis.</p>
 <p>Below are Kaplan-Meier plots of survival stratified by FLT3 mutation
 levels (A, B, C). These curves suggest potential heterogeneity in
 treatment effects across strata.</p>
-<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="576"></p>
-<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="" width="576"></p>
-<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="" width="576"></p>
+<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" width="576"></p>
+<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" width="576"></p>
+<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" width="576"></p>
 <p>We now apply the <code><a href="../reference/ah2.html">ah2()</a></code> function from the
 <code>survAH</code> package to conduct a stratified AH analysis with
 FLT3 mutation levels as the stratification factor.</p>
@@ -490,27 +490,27 @@ then report results from both <em>unstratified</em> and
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; &lt;Stratified analysis&gt; Average Hazard (AH) by arm: </span></span>
 <span><span class="co">#&gt;            Est. Lower 0.95 (orginal scale) Upper 0.95 (orginal scale)</span></span>
-<span><span class="co">#&gt; AH (arm0) 0.286                      0.235                      0.337</span></span>
-<span><span class="co">#&gt; AH (arm1) 0.207                      0.170                      0.243</span></span>
+<span><span class="co">#&gt; AH (arm0) 0.286                      0.239                      0.333</span></span>
+<span><span class="co">#&gt; AH (arm1) 0.207                      0.172                      0.241</span></span>
 <span><span class="co">#&gt;           Lower 0.95 (based on log scale) Upper 0.95 (based on log scale)</span></span>
-<span><span class="co">#&gt; AH (arm0)                           0.239                           0.342</span></span>
-<span><span class="co">#&gt; AH (arm1)                           0.173                           0.247</span></span>
+<span><span class="co">#&gt; AH (arm0)                           0.243                           0.337</span></span>
+<span><span class="co">#&gt; AH (arm1)                           0.175                           0.244</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; &lt;Stratified analysis&gt; Between-group contrast: </span></span>
 <span><span class="co">#&gt;                                Est. Lower 0.95 Upper 0.95 P-value</span></span>
-<span><span class="co">#&gt; Ratio of AH (arm1/arm0)       0.723      0.562      0.930   0.011</span></span>
-<span><span class="co">#&gt; Difference of AH (arm1-arm0) -0.079     -0.142     -0.016   0.013</span></span></code></pre></div>
+<span><span class="co">#&gt; Ratio of AH (arm1/arm0)       0.723      0.572      0.914   0.007</span></span>
+<span><span class="co">#&gt; Difference of AH (arm1-arm0) -0.079     -0.138     -0.021   0.008</span></span></code></pre></div>
 <p>As shown in the <strong>ah2</strong> results above, in the
 unstratified analysis, the estimated AHs were 0.290 (95% CI: 0.245 to
 0.343) for the control group and 0.207 (95% CI: 0.175 to 0.246) for the
 treatment group. The estimated RAH was 0.715 (95% CI: 0.563 to 0.910, p
 = 0.006), and the DAH was -0.082 (95% CI: -0.143 to -0.022, p = 0.007).
 In the stratified analysis, which adjusts for FLT3 mutation subgroups,
-the AHs were 0.286 (95% CI: 0.235 to 0.337) for the control group and
-0.207 (95% CI: 0.170 to 0.243) for the treatment group. The RAH was
-0.723 (95% CI: 0.562 to 0.930, p = 0.011), and the DAH was -0.079 (95%
-CI: -0.142 to -0.016, p = 0.013).</p>
+the AHs were 0.286 (95% CI: 0.239 to 0.333) for the control group and
+0.207 (95% CI: 0.172 to 0.241) for the treatment group. The RAH was
+0.723 (95% CI: 0.572 to 0.914, p = 0.007), and the DAH was -0.079 (95%
+CI: -0.138 to -0.021, p = 0.008).</p>
 </div>
 <div class="section level2">
 <h2 id="regression-analysis-for-ah-and-its-implementation">6 Regression analysis for AH and its implementation<a class="anchor" aria-label="anchor" href="#regression-analysis-for-ah-and-its-implementation"></a>
@@ -616,7 +616,7 @@ successfully treated, 1 = edema despite diuretic therapy),
 <strong>albumin</strong> (serum albumin in g/dl), and
 <strong>protime</strong> (standardized blood clotting time).</p>
 <p>Below is the KM estimate of time to death by treatment group.</p>
-<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="vignette-survAH_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" width="672"></p>
 <p>In the following subsections (6.2, 6.3, and 6.4), we illustrate how
 to implement AH regression for each of the three censoring mechanisms,
 using the log link,

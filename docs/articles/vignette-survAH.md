@@ -424,17 +424,17 @@ print(myel_obj, digits = 3)
 #> 
 #> <Stratified analysis> Average Hazard (AH) by arm: 
 #>            Est. Lower 0.95 (orginal scale) Upper 0.95 (orginal scale)
-#> AH (arm0) 0.286                      0.235                      0.337
-#> AH (arm1) 0.207                      0.170                      0.243
+#> AH (arm0) 0.286                      0.239                      0.333
+#> AH (arm1) 0.207                      0.172                      0.241
 #>           Lower 0.95 (based on log scale) Upper 0.95 (based on log scale)
-#> AH (arm0)                           0.239                           0.342
-#> AH (arm1)                           0.173                           0.247
+#> AH (arm0)                           0.243                           0.337
+#> AH (arm1)                           0.175                           0.244
 #> 
 #> 
 #> <Stratified analysis> Between-group contrast: 
 #>                                Est. Lower 0.95 Upper 0.95 P-value
-#> Ratio of AH (arm1/arm0)       0.723      0.562      0.930   0.011
-#> Difference of AH (arm1-arm0) -0.079     -0.142     -0.016   0.013
+#> Ratio of AH (arm1/arm0)       0.723      0.572      0.914   0.007
+#> Difference of AH (arm1-arm0) -0.079     -0.138     -0.021   0.008
 ```
 
 As shown in the **ah2** results above, in the unstratified analysis, the
@@ -443,10 +443,10 @@ and 0.207 (95% CI: 0.175 to 0.246) for the treatment group. The
 estimated RAH was 0.715 (95% CI: 0.563 to 0.910, p = 0.006), and the DAH
 was -0.082 (95% CI: -0.143 to -0.022, p = 0.007). In the stratified
 analysis, which adjusts for FLT3 mutation subgroups, the AHs were 0.286
-(95% CI: 0.235 to 0.337) for the control group and 0.207 (95% CI: 0.170
-to 0.243) for the treatment group. The RAH was 0.723 (95% CI: 0.562 to
-0.930, p = 0.011), and the DAH was -0.079 (95% CI: -0.142 to -0.016, p =
-0.013).
+(95% CI: 0.239 to 0.333) for the control group and 0.207 (95% CI: 0.172
+to 0.241) for the treatment group. The RAH was 0.723 (95% CI: 0.572 to
+0.914, p = 0.007), and the DAH was -0.079 (95% CI: -0.138 to -0.021, p =
+0.008).
 
 ## 6 Regression analysis for AH and its implementation
 

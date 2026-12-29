@@ -145,7 +145,7 @@ print(a1)
 #> 
 #> [1] "Link: log"
 #> Surv(time, status) ~ arm + edema + bili
-#> <environment: 0x7c5563d888>
+#> <environment: 0x114545e38>
 #> 
 #>                Est      SE low_0.95 upp_0.95         Z      p
 #> Intercept -3.41306 0.18831 -3.78213 -3.04399 -18.12500 0.0000
@@ -160,7 +160,7 @@ print(a2)
 #> 
 #> [1] "Link: log"
 #> Surv(time, status) ~ arm + edema + bili
-#> <environment: 0x7c5563d888>
+#> <environment: 0x114545e38>
 #> 
 #>                Est      SE low_0.95 upp_0.95         Z       p
 #> Intercept -3.40649 0.18564 -3.77034 -3.04263 -18.34955 0.00000
@@ -175,7 +175,7 @@ print(a3)
 #> 
 #> [1] "Link: log"
 #> Surv(time, status) ~ arm + edema + bili
-#> <environment: 0x7c5563d888>
+#> <environment: 0x114545e38>
 #> 
 #>                Est      SE low_0.95 upp_0.95         Z       p
 #> Intercept -3.40686 0.18359 -3.76670 -3.04702 -18.55652 0.00000
@@ -191,7 +191,7 @@ print(a4)
 #> 
 #> [1] "Link: identity"
 #> Surv(time, status) ~ arm + edema + bili
-#> <environment: 0x7c5563d888>
+#> <environment: 0x114545e38>
 #> 
 #>                Est      SE low_0.95 upp_0.95        Z       p
 #> Intercept -0.00139 0.01125 -0.02344  0.02066 -0.12351 0.90170

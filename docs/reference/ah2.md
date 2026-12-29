@@ -234,16 +234,16 @@ print(b, digits=3)
 #> 
 #> <Stratified analysis> Average Hazard (AH) by arm: 
 #>            Est. Lower 0.95 (orginal scale) Upper 0.95 (orginal scale)
-#> AH (arm0) 0.286                      0.235                      0.337
-#> AH (arm1) 0.207                      0.170                      0.243
+#> AH (arm0) 0.286                      0.239                      0.333
+#> AH (arm1) 0.207                      0.172                      0.241
 #>           Lower 0.95 (based on log scale) Upper 0.95 (based on log scale)
-#> AH (arm0)                           0.239                           0.342
-#> AH (arm1)                           0.173                           0.247
+#> AH (arm0)                           0.243                           0.337
+#> AH (arm1)                           0.175                           0.244
 #> 
 #> 
 #> <Stratified analysis> Between-group contrast: 
 #>                                Est. Lower 0.95 Upper 0.95 P-value
-#> Ratio of AH (arm1/arm0)       0.723      0.562      0.930   0.011
-#> Difference of AH (arm1-arm0) -0.079     -0.142     -0.016   0.013
+#> Ratio of AH (arm1/arm0)       0.723      0.572      0.914   0.007
+#> Difference of AH (arm1-arm0) -0.079     -0.138     -0.021   0.008
  
 ```

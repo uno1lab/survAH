@@ -78,11 +78,21 @@ chk = apply(Mt,2,sum);chk
 F_tau_bar_vec = rep(F_tau_bar, length(RMSTt))
 R_tau_bar_vec = rep(R_tau_bar, length(RMSTt))
 
-#--- variance estimate of AH 
-tmp   = dHt*((1/R_tau_bar_vec - F_tau_bar_vec*RMSTt/R_tau_bar_vec^2)^2/Gt)
+#--- S(tau) and R(tau) of this stratum (the last point of timegrd is tau)
+S_tau    = St[k]
+RMST_tau = RMSTt[k]
+
+#--- variance estimate of AH
+#--- The integrand comes from the linear expansion of F_tau_bar/R_tau_bar:
+#---   S(tau)/R_tau_bar + F_tau_bar*{R(tau) - R(u)}/R_tau_bar^2.
+#--- It equals 1/R_tau_bar - F_tau_bar*R(u)/R_tau_bar^2 only when the AH of
+#--- this stratum, F(tau)/R(tau), is equal to F_tau_bar/R_tau_bar.
+tmp   = dHt*((S_tau/R_tau_bar_vec + F_tau_bar_vec*(RMST_tau-RMSTt)/R_tau_bar_vec^2)^2/Gt)
 v_Ujk = sum(tmp[dHt!=0])
 
-tmp    = dHt*((1/F_tau_bar_vec - RMSTt/R_tau_bar_vec)^2/Gt)
+#--- variance estimate of log(AH)
+#---   S(tau)/F_tau_bar + {R(tau) - R(u)}/R_tau_bar
+tmp    = dHt*((S_tau/F_tau_bar_vec + (RMST_tau-RMSTt)/R_tau_bar_vec)^2/Gt)
 v_Xijk = sum(tmp[dHt!=0])
 
 #----------------
